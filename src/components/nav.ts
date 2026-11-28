@@ -64,12 +64,13 @@ function navigation(page: string, lang = 'en', langDict: LangDict = {}, buttons:
 
 export function defaultNavigation(page: string, lang = 'en', langDict: LangDict = {}) {
     const indexUrl = getHrefForPage('index', lang);
+    const hashPrefix = page === 'index' ? '' : indexUrl; // If the current page is not the index page, we need to prefix the hash links with the index URL.
     return navigation(page, lang, langDict, [
-        { url: `${indexUrl}#presentation`, labelKey: 'btn.about' },
-        { url: `${indexUrl}#skills`, labelKey: 'btn.skills' },
-        { url: `${indexUrl}#stats`, labelKey: 'btn.github_stats' },
-        { url: `${indexUrl}#projects`, labelKey: 'btn.projects' },
-        { url: `${indexUrl}#gists`, labelKey: 'btn.gists' },
+        { url: `${hashPrefix}#presentation`, labelKey: 'btn.about' },
+        { url: `${hashPrefix}#skills`, labelKey: 'btn.skills' },
+        { url: `${hashPrefix}#stats`, labelKey: 'btn.github_stats' },
+        { url: `${hashPrefix}#projects`, labelKey: 'btn.projects' },
+        { url: `${hashPrefix}#gists`, labelKey: 'btn.gists' },
         { url: getHrefForPage('store', lang), labelKey: 'btn.store' },
         { url: getHrefForPage('blog', lang), labelKey: 'btn.blog' },
         { url: '#links', labelKey: 'btn.contact', onClick: "showPopup('contact-popup')" }
