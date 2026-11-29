@@ -55,9 +55,9 @@
     
     "_comment_titles": "Titles",
     "title.legal": "Legal Notice",
-    "title.skills": "Skills&#10095;",
-    "title.projects": "Projects&#10095;",
-    "title.github_stats": "Statistics&#10095;",
+    "title.skills": "Skills",
+    "title.projects": "Projects",
+    "title.github_stats": "Statistics",
     "title.servers": "Servers",
     "title.licenses": "Licenses Management",
     "title.downloads": "Downloads",
