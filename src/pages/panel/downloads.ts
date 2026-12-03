@@ -6,9 +6,7 @@ function repositoryTemplate(langDict: LangDict) {
     return `
         <template id="tmpl-download-repo">
             <section class="download-repository">
-                <div class="download-repository-header">
-                    <h3><i class="fa-solid fa-code-branch text-accent"></i> <span class="repo-name"></span></h3>
-                </div>
+                <h2 class="repo-name"></h2>
                 <div class="table-container">
                     <table>
                         <thead>
@@ -50,8 +48,16 @@ function assetRowTemplate(langDict: LangDict) {
 
 export async function render(lang: string, langDict: LangDict) {
     const content = `
+        <div class="jump-bar-container">
+            <nav class="jump-bar" aria-label="">
+                <span class="jump-title">${translate(langDict, "jumpbar.panel.downloads.title")}: </span>
+                <div class="jump-links">
+                    <!-- Jump links will be dynamically populated here -->
+                </div>
+            </nav>
+        </div>
+
         <section>
-            <h2>${translate(langDict, "title.downloads")}</h2>
             <div id="downloads-grid">
                 <p class="text-secondary">${translate(langDict, "downloads.loading")}</p>
             </div>

@@ -60,7 +60,6 @@
     "title.github_stats": "Statistics",
     "title.servers": "Servers",
     "title.licenses": "Licenses Management",
-    "title.downloads": "Downloads",
     "title.tables": "Data Tables",
     "title.blog_posts": "Blog Posts",
     "title.blog": "Blog",
@@ -84,6 +83,7 @@
     "jumpbar.panel.profile.title": "Profile Sections",
     "jumpbar.panel.profile.products": "Your Products",
     "jumpbar.panel.profile.details": "Profile Details",
+    "jumpbar.panel.downloads.title": "Downloads Repositories",
 
     "_comment_badge": "Badge",
     "badge.open_to_work": "Open to Work",

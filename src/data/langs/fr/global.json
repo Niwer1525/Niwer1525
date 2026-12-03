@@ -56,7 +56,6 @@
     "title.projects": "Projets",
     "title.github_stats": "Statistiques",
     "title.servers": "Serveurs",
-    "title.downloads": "Téléchargements",
     "title.licenses": "Gestion des licences",
     "title.sql": "SQL sécurisé",
     "title.tables": "Tables de données",
@@ -83,6 +82,7 @@
     "jumpbar.panel.profile.title": "Sections du profil",
     "jumpbar.panel.profile.products": "Vos produits",
     "jumpbar.panel.profile.details": "Détails du profil",
+    "jumpbar.panel.downloads.title": "Dépôts de téléchargements",
 
     "_comment_badge": "Badge",
     "badge.open_to_work": "Disponible pour travailler",
