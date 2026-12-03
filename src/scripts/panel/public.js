@@ -111,10 +111,17 @@ async function setupDownloadJumpBar(repositoriesEntries) {
 
     const fragment = document.createDocumentFragment();
     repositoriesEntries.forEach(([repo]) => {
+        /* Create the <a> element */
         const pill = document.createElement('a');
         pill.href = `#repo-${repo}`;
         pill.className = 'jump-pill';
-        pill.textContent = repo;
+
+        /* Create the span */
+        const span = document.createElement('span');
+        span.textContent = repo;
+        pill.appendChild(span);
+
+        /* Append the pill to the fragment */
         fragment.appendChild(pill);
     });
 
