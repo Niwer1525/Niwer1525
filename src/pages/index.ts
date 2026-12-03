@@ -59,7 +59,7 @@ export async function render(lang: string, langDict: LangDict, { apiBaseUrl = ''
 		${await projects(lang, langDict)}
 
 		<!-- Gists -->
-		${gists(langDict, STATISTICS)}
+		${gists(lang, langDict, STATISTICS)}
 	`;
 
 	return defaultLayout({

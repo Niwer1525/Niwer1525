@@ -177,12 +177,6 @@ article footer {
     font-size: 0.9rem;
 }
 
-.project-tags {
-    font-size: 0.8rem;
-    color: var(--accent-color);
-    font-family: monospace;
-}
-
 .gist-card header {
     padding: 1.25rem;
     border-bottom: 1px solid var(--border-color);
@@ -248,13 +242,24 @@ article footer {
 .article-info {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
-    padding: 0.75rem 1.25rem;
+    gap: 1.2rem;
+    padding: 0.75rem 1rem;
     font-size: 0.8rem;
     color: var(--text-secondary);
     align-items: center;
     flex-shrink: 0;
+    flex-flow: wrap-reverse;
 }
+.article-tags {
+    align-items: center;
+    background: var(--surface-glass);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    padding: 0.35rem 0.75rem;
+    text-decoration: none;
+}
+
 
 .gist-file-count,
 .gist-date {
