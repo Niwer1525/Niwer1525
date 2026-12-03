@@ -15,7 +15,15 @@ function slugify(value: string | number): string {
         .replace(/^-+|-+$/g, '') || 'category';
 }
 
-// Recursive helper to render sections and collect anchor links
+/**
+ * Renders the HTML for category sections, including nested subcategories and package cards.
+ * 
+ * @param node The category data to render
+ * @param parentPath The path of the parent category, used to create unique section IDs
+ * @param context The store context containing language, payment links, and Stripe prices
+ * @param outLinks An array to collect jump links for the rendered sections
+ * @returns A promise that resolves to the HTML string for the category sections
+ */
 async function renderCategorySections(node: CategoryData, parentPath: string, context: StoreContext, outLinks: JumpLink[]): Promise<string> {
     const id = slugify(node.id ?? node.slug ?? node.name ?? 'category');
     const currentPath = parentPath ? `${parentPath}-${id}` : id;
@@ -27,27 +35,23 @@ async function renderCategorySections(node: CategoryData, parentPath: string, co
 
     // Render cards directly on this category or subcategory
     if (validPackages.length > 0) {
+        /* Add a jumpbar pill */
         outLinks.push({ id: sectionId, label: displayName, count: validPackages.length });
 
-        const cardsHtml = (await Promise.all(
-            validPackages.map(pkg => renderPackageCard({ ...pkg, categoryId: id }, context))
-        )).join('');
-
-        const headingTag = parentPath ? 'h3' : 'h2';
-
+        /* The section HTML */
         html += `
-            <section class="store-section" id="${sectionId}">
-                <header class="store-section-header">
-                    <${headingTag}>${displayName}</${headingTag}>
-                </header>
+            <section id="${sectionId}">
+                <h2>${displayName}</h2>
                 <div class="articles-grid large-card">
-                    ${cardsHtml}
+                    ${(await Promise.all(
+                        validPackages.map(pkg => renderPackageCard({ ...pkg, categoryId: id }, context))
+                    )).join('')}
                 </div>
             </section>
         `;
     }
 
-    // Recurse into nested subcategories
+    /* Add nested categories */
     if (Array.isArray(node.subcategories) && node.subcategories.length > 0) {
         for (const sub of node.subcategories) html += await renderCategorySections(sub, currentPath, context, outLinks);
     }
@@ -105,30 +109,32 @@ export async function render(lang = 'en', langDict: LangDict = {}, { apiBaseUrl 
         stripePrices
     };
 
+    /* Categories and jumpbar */
     const jumpLinks: JumpLink[] = [];
     let sectionsHtml = '';
-
     for (const cat of categories) sectionsHtml += await renderCategorySections(cat, '', context, jumpLinks);
-    
-    const alertActionButon = `
-        <a href="/panel" class="button" onclick="showPopupAndSwitchTab('auth-popup', 'login')">
-            ${translate(langDict, 'store.alert.action')} <i class="fa-solid fa-arrow-right"></i>
-        </a>
+
+    /* Create an alert for when there are no packages */
+    const noPackageHtml = `
+        <section>
+            ${sectionAlert('fa-solid fa-triangle-exclamation', translate(langDict, 'store.alert.no_package.title'), ``, ``)}
+        </section>
     `;
 
+    /* The main content */
     const content = `
-        <div class="store-container">
-            ${jumpLinks.length > 0 ? jumpBar(langDict, 'Store Sections', translate(langDict, 'store.categories'), jumpLinks) : ''}
-            <div class="store-sections-wrapper">
-                ${sectionsHtml || `<article class="store-empty-card"><header><h2>${translate(langDict, 'store.no_packages')}</h2></header><p>${translate(langDict, 'store.no_packages_copy')}</p></article>`}
-            </div>
-        </div>
+        ${jumpLinks.length > 0 ? jumpBar(langDict, 'Store Sections', translate(langDict, 'store.categories'), jumpLinks) : ''}
+        ${sectionsHtml || noPackageHtml}
         <section>
             ${sectionAlert(
                 'fa-solid fa-basket-shopping', 
                 translate(langDict, 'store.alert.title'),
                 translate(langDict, 'store.alert.description'),
-                alertActionButon
+                `
+                <a href="/panel" class="button" onclick="showPopupAndSwitchTab('auth-popup', 'login')">
+                    ${translate(langDict, 'store.alert.action')} <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                `
         )}
         </section>
     `;

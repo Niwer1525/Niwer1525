@@ -1,35 +1,3 @@
-.store-sections-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-}
-.store-section {
-    scroll-margin-top: calc(var(--nav-height) + 4.5rem);
-}
-.store-section-header {
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border-color);
-}
-.store-section-header h2 {
-    font-size: 1.5rem;
-    margin: 0;
-}
-.store-section-header h3 {
-    font-size: 1.25rem;
-    color: var(--text-secondary);
-    margin: 0;
-}
-
-.store-sections-wrapper .articles-grid {
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.5rem;
-}
-.store-sections-wrapper .articles-grid.large-card {
-    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-    gap: 2.5rem;
-}
-
 .store-price {
     display: inline-flex;
     align-items: center;
