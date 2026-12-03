@@ -9,7 +9,7 @@ import type { BlogPost, LangDict } from './src/types.ts';
 /* Import page renderers */
 import { render as renderIndex } from './src/pages/index.ts';
 import { render as renderStore } from './src/pages/store.ts';
-import { fetchPosts as fetchBlogPosts, render as renderBlog, renderPost as renderBlogPost } from './src/pages/blog.ts';
+import { fetchPosts as fetchBlogPosts, render as renderBlog, renderFullPagePost as renderBlogPost } from './src/pages/blog.ts';
 import { render as renderLegal } from './src/pages/legal.ts';
 import { render as renderPanel } from './src/pages/panel.ts';
 import { render as renderPanelDownloads } from './src/pages/panel/downloads.ts';

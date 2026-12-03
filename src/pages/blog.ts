@@ -2,32 +2,9 @@ import { marked } from 'marked';
 import { defaultLayout } from '../components/layout.ts';
 import type { BlogPost, BlogSource, LangDict } from '../types.ts';
 import { escapeHtml, formatUrlLabel, translate } from '../utils.ts';
+import { readingTime, renderDate } from './blog/utils.ts';
 
 const blogPrefix = (lang: string): string => (lang === 'en' ? '/blog/' : `/${lang}/blog/`);
-
-function renderDate(val: string, lang: string): string {
-    const d = new Date(val);
-    if(isNaN(d.getTime())) return escapeHtml(val || '')
-        
-    return `
-        <span class="text-secondary">
-            <i class="fa-solid fa-calendar-days"></i>
-            ${d.toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' })}
-        </span>
-    `;
-}
-
-function readingTime(minutes: number | undefined): string {
-    const n = Number(minutes);
-    if(n < 0 || isNaN(n)) return '';
-
-    return `
-        <span class="text-secondary">
-            <i class="fa-solid fa-stopwatch"></i>
-            ${n} min
-        </span>
-    `;
-}
 
 function sources(sources: BlogSource[] | undefined, lang: string): string {
     if (!sources?.length) return '';
@@ -75,6 +52,13 @@ function card(post: BlogPost, lang: string, langDict: LangDict): string {
         </article>`;
 }
 
+/**
+ * Fetches the list of blog posts from the API.
+ * 
+ * @param apiBaseUrl The base URL of the API.
+ * @param lang The language code for the blog posts.
+ * @returns A promise that resolves to an array of BlogPost objects.
+ */
 export async function fetchPosts(apiBaseUrl: string, lang: string): Promise<BlogPost[]> {
     const res = await fetch(`${apiBaseUrl}/blog/posts?lang=${encodeURIComponent(lang)}`);
     if (!res.ok) throw new Error(`Could not fetch blog posts: ${res.statusText}`);
@@ -82,7 +66,15 @@ export async function fetchPosts(apiBaseUrl: string, lang: string): Promise<Blog
     return (Array.isArray(data) ? data : (data as { posts?: BlogPost[] }).posts ?? []) as BlogPost[];
 }
 
-export function renderPost(post: BlogPost, lang = 'en', langDict: LangDict = {}): string {
+/**
+ * Renders a full page for a single blog post.
+ * 
+ * @param post The BlogPost object to render. 
+ * @param lang The language code for the blog post. Defaults to 'en'.
+ * @param langDict An optional language dictionary for translations. Defaults to an empty object.
+ * @returns A string containing the HTML of the rendered blog post page.
+ */
+export function renderFullPagePost(post: BlogPost, lang = 'en', langDict: LangDict = {}): string {
     const slugUrl = `${blogPrefix(lang)}${encodeURIComponent(post.slug)}.html`;
 
     const sharedNotificationMessage = escapeHtml(translate(langDict, 'blog.link_copied'));
