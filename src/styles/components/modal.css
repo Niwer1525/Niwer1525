@@ -184,6 +184,25 @@ input, textarea, select {
 select {
     cursor: pointer;
 }
+select[multiple] {
+    height: 100px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+option {
+    background: var(--surface-glass);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 0.5rem;
+    text-align: center;
+    margin: 0.25rem 0;
+}
+option:hover {
+    background: var(--surface-glass-hover);
+}
 
 /* Required inputs */
 label:has(:required)::after {

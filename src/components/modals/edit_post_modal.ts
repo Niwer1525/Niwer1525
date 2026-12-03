@@ -16,6 +16,13 @@ export function editPostModal(langDict: LangDict) {
             <input type="datetime-local" name="scheduled_at" id="editPostScheduledAt">
             <span class="text-secondary">${translate(langDict, 'form.edit_post.description.scheduled_at')}</span>
 		</label>
+        <label>
+			<i class="fa-solid fa-tags"></i>
+			<select name="topics" id="editPostTopics" multiple></select>
+			<span class="text-secondary">${translate(langDict, 'form.blog_topics')}</span>
+        </label>
+
+		<hr>
 
 		<label>
 			<i class="fa-solid fa-text-height"></i>
