@@ -64,7 +64,6 @@ async function submitReaction(slug, lang, type) {
 onDomReady(async () => {
     /* Handle specific loading action depending on the current path */
     const currentPath = getPagePath();
-    console.debug(`Current path: ${currentPath}`);
 
     /* If we're on the panel page or a sub page of it */
     if(currentPath.startsWith('/blog/')) {

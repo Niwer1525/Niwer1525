@@ -1,6 +1,7 @@
 import { marked } from 'marked';
 import { defaultLayout } from '../components/layout.ts';
-import type { BlogPost, BlogSource, LangDict } from '../types.ts';
+import { jumpBar } from '../components/nav.ts';
+import type { BlogPost, BlogSource, BlogTopic, LangDict } from '../types.ts';
 import { escapeHtml, formatUrlLabel, translate } from '../utils.ts';
 import { readingTime, renderDate } from './blog/utils.ts';
 
@@ -37,10 +38,12 @@ function sources(sources: BlogSource[] | undefined, lang: string): string {
 }
 
 function card(post: BlogPost, lang: string, langDict: LangDict): string {
+    const topics = post.topics || [];
     return `
         <article>
             <header><h2>${escapeHtml(post.title)}</h2></header>
             <main><p>${escapeHtml(post.summary || '')}</p></main>
+            ${topics.length ? `<div class="article-info">${topics.map(topic => `<span class="article-tags">${escapeHtml(topic.label)}</span>`).join('')}</div>` : ''}
             <footer>
                 ${readingTime(post.reading_time_minutes)}
                 <span class="text-secondary">${renderDate(post.published_at, lang)}</span>
@@ -100,10 +103,15 @@ export function renderFullPagePost(post: BlogPost, lang = 'en', langDict: LangDi
             </div>
         </section>
         ${post.sources?.length ? `
-            <hr>
             <section class="text-content">
                 <h2>Sources</h2>
                 ${sources(post.sources, lang)}
+            </section>
+        ` : ''}
+        ${post.topics?.length ? `
+            <section>
+                <h2>${translate(langDict, 'blog.topics')}</h2>
+                ${post.topics.map(topic => `<a class="article-tags" href="${blogPrefix(lang)}#topic-${encodeURIComponent(topic.slug)}">${escapeHtml(topic.label)}</a>`).join('')}
             </section>
         ` : ''}
     `;
@@ -122,10 +130,40 @@ export function renderFullPagePost(post: BlogPost, lang = 'en', langDict: LangDi
  * Renders the blog page with a list of posts.
  */
 export function render(lang = 'en', langDict: LangDict = {}, { apiBaseUrl = '' }: { apiBaseUrl?: string } = {}, posts: BlogPost[] = []): string {
-    const postCards = posts.map(p => card(p, lang, langDict)).join('');
+    const sortedPosts = [...posts].sort((a, b) => {
+        const dateA = Date.parse(a.published_at);
+        const dateB = Date.parse(b.published_at);
+        return (Number.isNaN(dateB) ? 0 : dateB) - (Number.isNaN(dateA) ? 0 : dateA);
+    });
+    const latestPosts = sortedPosts.slice(0, 5);
+    const topicGroups = new Map<string, { topic: BlogTopic; posts: BlogPost[] }>();
+    sortedPosts.forEach(post => {
+        const uniqueTopics = new Map((post.topics || []).map(topic => [topic.slug, topic]));
+        uniqueTopics.forEach(topic => {
+            const group = topicGroups.get(topic.slug) || { topic, posts: [] };
+            group.posts.push(post);
+            topicGroups.set(topic.slug, group);
+        });
+    });
+    const topics = [...topicGroups.values()].sort((a, b) => a.topic.label.localeCompare(b.topic.label, lang));
     const rssUrl = `${apiBaseUrl}/blog/rss?lang=${encodeURIComponent(lang)}`;
 
+    const renderSection = (id: string, title: string, sectionPosts: BlogPost[]) => `
+        <section id="${id}">
+            <h2>${escapeHtml(title)}</h2>
+            <div class="articles-grid large-card">${sectionPosts.map(post => card(post, lang, langDict)).join('')}</div>
+        </section>`;
+
     const content = `
+        ${jumpBar(langDict, translate(langDict, 'blog.topic.filters'), translate(langDict, 'blog.topic.filter_title'), [
+            { id: 'all-posts', label: translate(langDict, 'blog.topic.all'), count: sortedPosts.length },
+            { id: 'latest-posts', label: translate(langDict, 'blog.topic.latest'), count: latestPosts.length },
+            ...topics.map(({ topic, posts: topicPosts }) => ({
+                id: `topic-${topic.slug}`,
+                label: escapeHtml(topic.label),
+                count: topicPosts.length
+            }))
+        ])}
         <section>
             <h2>${translate(langDict, 'title.blog')}</h2>
             <h3>${translate(langDict, 'blog.description')}</h3>
@@ -135,7 +173,15 @@ export function render(lang = 'en', langDict: LangDict = {}, { apiBaseUrl = '' }
                     ${translate(langDict, 'blog.rss')}
                 </button>
             </div>
-            ${posts.length ? `<div class="articles-grid large-card">${postCards}</div>` : `<h4>${translate(langDict, 'blog.no_posts')}</h4>`}
+            ${sortedPosts.length ? `
+                ${renderSection('all-posts', translate(langDict, 'blog.topic.all'), sortedPosts)}
+                ${renderSection('latest-posts', translate(langDict, 'blog.topic.latest'), latestPosts)}
+                ${topics.map(({ topic, posts: topicPosts }) => renderSection(
+                    `topic-${topic.slug}`,
+                    topic.label,
+                    topicPosts
+                )).join('')}
+            ` : `<h4>${translate(langDict, 'blog.no_posts')}</h4>`}
         </section>`;
 
     return defaultLayout({
