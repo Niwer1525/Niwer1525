@@ -64,6 +64,7 @@
     "title.blog_posts": "Articles de blog",
     "title.blog_topics": "Sujets du blog",
     "title.blog": "Blog",
+    "title.blog.topics": "Sujets",
     "blog.description": "Articles sur le développement, les projets et la technologie.",
     "blog.rss": "Flux RSS",
     "blog.rss_copied": "URL du flux RSS copiée",
