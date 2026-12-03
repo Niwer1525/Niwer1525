@@ -1,7 +1,9 @@
 import { panelLayout } from '../../components/layout.ts';
 import { createPostModal } from '../../components/modals/create_post_modal.ts';
 import { deletePostModal } from '../../components/modals/delete_post_modal.ts';
+import { deletePostTopicModal } from '../../components/modals/delete_post_topic_modal.ts';
 import { editPostModal } from '../../components/modals/edit_post_modal.ts';
+import { savePostTopicModal } from '../../components/modals/save_post_topic_modal.ts';
 import { jumpBar } from '../../components/nav.ts';
 import { translate } from '../../utils.ts';
 
@@ -10,6 +12,7 @@ export async function render(lang: string, langDict: Record<string, string> = {}
         ${jumpBar(langDict, 'Admin Sections', translate(langDict, 'jumpbar.panel.admin.title'), [
             { id: 'sql', label: translate(langDict, 'jumpbar.panel.sql') },
             { id: 'data-table', label: translate(langDict, 'jumpbar.panel.admin.data_table') },
+            { id: 'blog-topics', label: translate(langDict, 'jumpbar.panel.admin.blog_topics') },
             { id: 'blog-posts', label: translate(langDict, 'jumpbar.panel.admin.blog_posts') }
         ])}
         <section id="sql">
@@ -36,6 +39,31 @@ export async function render(lang: string, langDict: Record<string, string> = {}
                 <table id="dataTableEl">
                     <thead id="dataTableHead"><tr><th>${translate(langDict, 'sql.table.select_option')}</th></tr></thead>
                     <tbody id="dataTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+        <section id="blog-topics">
+            <h2>${translate(langDict, 'title.blog_topics')}</h2>
+            <div class="section-actions">
+                <button type="button" onclick="openCreateBlogTopicModal()">
+                    <i class="fa-solid fa-plus"></i>
+                    ${translate(langDict, 'btn.create_topic')}
+                </button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>${translate(langDict, 'blog.topic.slug')}</th>
+                            <th>${translate(langDict, 'blog.topic.label_en')}</th>
+                            <th>${translate(langDict, 'blog.topic.label_fr')}</th>
+                            <th>${translate(langDict, 'blog.topic.post_count')}</th>
+                            <th>${translate(langDict, 'blog.table_header.actions')}</th>
+                        </tr>
+                    </thead>
+                    <tbody id="blogTopicsTableBody">
+                        <tr><td colspan="5">${translate(langDict, 'blog.loading')}</td></tr>
+                    </tbody>
                 </table>
             </div>
         </section>
@@ -74,6 +102,8 @@ export async function render(lang: string, langDict: Record<string, string> = {}
         ${createPostModal(langDict)}
         ${editPostModal(langDict)}
         ${deletePostModal(langDict)}
+        ${deletePostTopicModal(langDict)}
+        ${savePostTopicModal(langDict)}
     `;
 
     return panelLayout({

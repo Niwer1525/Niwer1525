@@ -115,6 +115,18 @@ export interface BlogSource {
     authors?: string[];
 }
 
+export interface BlogReaction {
+    type: string;
+    count: number;
+    selected: boolean;
+}
+
+export interface BlogTopic {
+    slug: string;
+    label: string;
+    post_count?: number;
+}
+
 export interface BlogPost {
     slug: string;
     title: string;
@@ -123,6 +135,8 @@ export interface BlogPost {
     published_at: string;
     reading_time_minutes?: number;
     sources?: BlogSource[];
+    reactions?: BlogReaction[];
+    topics?: BlogTopic[];
 }
 
 export enum Languages {

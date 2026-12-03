@@ -49,13 +49,11 @@ async function loadArticles(lang: string, langDict: Record<string, string> = {})
                     ${appendImageOrVideo(project)}
                 </header>
                 <main>
-                    <div class="project-description">${projectDescription}</div>
-                    ${project.tags && Array.isArray(project.tags) ? `
-                        <p class="project-tags">
-                            ${project.tags.map(tag => `#${tag}`).join(', ')}
-                        </p>`
-                    : ''}
+                    <p>${projectDescription}</p>
                 </main>
+                <div class="article-info">
+                    ${project.tags && Array.isArray(project.tags) ? project.tags.map(tag => `<span class="article-tags">${tag}</span>`).join('') : ''}
+                </div>
                 <footer>
                     ${project.links && typeof project.links === 'object' ? Object.entries(project.links).map(([link, type]) => {
                         const buttonName = formatDefaultButtonName(type, langDict, [projectTitle]);

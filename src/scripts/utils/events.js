@@ -1,6 +1,6 @@
 import { CONFIRMATION_PHRASE, getPagePath, onDomReady } from '../main.js';
 import { panelState, updateAuthenticatedVisibility } from '../panel.js';
-import { addPostSource, createBlogPost, editBlogPost, loadAdminPanel, removePostSource } from '../panel/admin.js';
+import { addPostSource, createBlogPost, editBlogPost, loadAdminPanel, removePostSource, saveBlogTopic } from '../panel/admin.js';
 import { confirm2FASetup, disableTotp, login, register, requestAccountDeletion, restoreSession, submit2FALogin, updateProfile } from '../panel/auth.js';
 import { createLicense, loadLicenses } from '../panel/licenses.js';
 import { loadDownloads, loadPublicServers } from '../panel/public.js';
@@ -51,6 +51,7 @@ document.addEventListener('submit', function(e) {
     else if (e.target && e.target.id === 'create-license-popup-form') createLicense(e);
     else if (e.target && e.target.id === 'create-post-popup-form') createBlogPost(e);
     else if (e.target && e.target.id === 'edit-post-popup-form') editBlogPost(e);
+    else if (e.target && e.target.id === 'blog-topic-popup-form') saveBlogTopic(e);
 });
 
 /* On document loaded */
