@@ -42,3 +42,9 @@ button:disabled, .button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+.reacted {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    background: rgba(216, 180, 254, 0.15);
+}

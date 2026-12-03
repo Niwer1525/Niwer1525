@@ -1,7 +1,7 @@
 import { marked } from 'marked';
 import { defaultLayout } from '../components/layout.ts';
-import { escapeHtml, translate, formatUrlLabel } from '../utils.ts';
 import type { BlogPost, BlogSource, LangDict } from '../types.ts';
+import { escapeHtml, formatUrlLabel, translate } from '../utils.ts';
 
 const blogPrefix = (lang: string): string => (lang === 'en' ? '/blog/' : `/${lang}/blog/`);
 
@@ -12,7 +12,7 @@ function renderDate(val: string, lang: string): string {
     return `
         <span class="text-secondary">
             <i class="fa-solid fa-calendar-days"></i>
-            ${d.toLocaleDateString(lang)}
+            ${d.toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' })}
         </span>
     `;
 }
@@ -96,8 +96,11 @@ export function renderPost(post: BlogPost, lang = 'en', langDict: LangDict = {})
                 <a href="${blogPrefix(lang)}" class="button">
                     <i class="fa-solid fa-arrow-left"></i>
                 </a>
-                <button class="button" type="button" title="${translate(langDict, 'blog.share')}" onclick="handleShare(document.title, window.location.href, '${sharedNotificationMessage}')">
+                <button type="button" title="${translate(langDict, 'blog.share')}" onclick="handleShare(document.title, window.location.href, '${sharedNotificationMessage}')">
                     <i class="fa-solid fa-share-nodes"></i>
+                </button>
+                <button id="react-love-${escapeHtml(post.slug)}" type="button" title="${translate(langDict, 'blog.love')}" onclick="reactToPost('${escapeHtml(post.slug)}', '${escapeHtml(lang)}', 'love')">
+                    <i class="fa-solid fa-heart"></i>
                 </button>
             </div>
             <div class="text-content">
@@ -118,7 +121,8 @@ export function renderPost(post: BlogPost, lang = 'en', langDict: LangDict = {})
         title: `${escapeHtml(post.title)} | ${translate(langDict, 'title.blog')}`,
         description: translate(langDict, 'blog.description'),
         canonical: `https://niwer.dev${slugUrl}`,
-        content
+        content,
+        scripts: ['/js/blog.js']
     });
 }
 
@@ -147,6 +151,7 @@ export function render(lang = 'en', langDict: LangDict = {}, { apiBaseUrl = '' }
         title: `${translate(langDict, 'title.blog')} | Erwin Redoté`,
         description: translate(langDict, 'blog.description'),
         canonical: `https://niwer.dev${blogPrefix(lang)}`,
-        content
+        content,
+        scripts: ['/js/blog.js']
     });
 }
