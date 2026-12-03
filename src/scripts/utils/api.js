@@ -1,6 +1,7 @@
 export const API_BASE = process.env.API_BASE_URL || 'https://panel.niwer.dev';
 
 export async function apiRequest(path, options = {}) {
+    const { responseType, ...fetchOptions } = options;
     const headers = new Headers(options.headers || {});
     const isFormData = options.body instanceof FormData;
     const isURLSearch = options.body instanceof URLSearchParams;
@@ -11,11 +12,13 @@ export async function apiRequest(path, options = {}) {
 
     const response = await fetch(API_BASE + path, {
         credentials: 'include',
-        ...options,
+        ...fetchOptions,
         headers
     });
     const contentType = response.headers.get('content-type') || '';
-    const payload = contentType.includes('json') ? await response.json() : await response.text();
+    const payload = response.ok && responseType === 'blob'
+        ? await response.blob()
+        : contentType.includes('json') ? await response.json() : await response.text();
 
     if (response.ok) return payload;
 

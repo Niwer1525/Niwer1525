@@ -1,6 +1,7 @@
 import type { LangDict } from '../../types.ts';
 import { panelLayout } from '../../components/layout.ts';
 import { deleteAccountModal } from '../../components/modals/delete_account_modal.ts';
+import { exportDataModal } from '../../components/modals/export_data_modal.ts';
 import { editProfileModal } from '../../components/modals/edit_profile_modal.ts';
 import { recoveryCodesModal } from '../../components/modals/recovery_codes_modal.ts';
 import { totpModal } from '../../components/modals/totp_setup_modal.ts';
@@ -68,6 +69,9 @@ export async function render(lang: string, langDict: LangDict) {
                 <button title="${translate(langDict, 'btn.title.edit_profile')}" onclick="showPopup('edit-profile-popup')">
                     <i class="fa-solid fa-pen"></i>
                 </button>
+                <button title="${translate(langDict, 'btn.title.request_data')}" onclick="showPopup('export-data-popup')">
+                    <i class="fa-solid fa-database"></i>
+                </button>
                 <button class="danger-button" title="${translate(langDict, 'btn.title.delete_account')}" onclick="showPopup('delete-account-popup')">
                     <i class="fa-solid fa-trash-can"></i>
                 </button>
@@ -80,6 +84,7 @@ export async function render(lang: string, langDict: LangDict) {
 
         <!-- Modals -->
         ${editProfileModal(langDict)}
+        ${exportDataModal(langDict)}
         ${deleteAccountModal(langDict)}
 
         <!-- 2FA Setup Modal -->

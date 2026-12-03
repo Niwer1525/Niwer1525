@@ -59,7 +59,6 @@ export function gists(lang: string, langDict: Record<string, string> = {}, stati
   return `
         <section id="gists">
             <h2>Gists</h2>
-            <p>${translate(langDict, 'description.gists')}</p>
             <div id="gists-grid" class="articles-grid">${GISTS.map((gist) => renderGist(lang, gist)).join('')}</div>
             <a class="button" href="https://gist.niwer.dev" target="_blank" rel="noopener noreferrer">${translate(langDict, 'explore.gists')}</a>
         </section>    

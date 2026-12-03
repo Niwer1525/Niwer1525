@@ -218,3 +218,37 @@ export function requestAccountDeletion(e) {
         createNotification('Account scheduled for deletion. You have been logged out.', 'success');
     });
 }
+
+/**
+ * Exports the user's account data as a ZIP file.
+ * 
+ * @param {*} e The form submission event. 
+ * @returns {Promise<void>} A promise that resolves when the export is complete.
+ */
+export function exportAccountData(e) {
+    return handleFormSubmit(e, async (form, formData) => {
+        const code = formData.get('code');
+        const archive = await api('/accounts/export_data', {
+            method: 'POST',
+            body: JSON.stringify({
+                password: formData.get('password'),
+                ...(typeof code === 'string' && code.trim() ? { code: code.trim() } : {})
+            }),
+            responseType: 'blob'
+        });
+
+        /* Create a download link for the exported archive */
+        const url = URL.createObjectURL(archive);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'account-data.zip';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        form.reset();
+        closeModals();
+        createNotification('Account data export downloaded', 'success');
+    });
+}
