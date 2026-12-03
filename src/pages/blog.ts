@@ -151,7 +151,9 @@ export function render(lang = 'en', langDict: LangDict = {}, { apiBaseUrl = '' }
     const renderSection = (id: string, title: string, sectionPosts: BlogPost[]) => `
         <section id="${id}">
             <h2>${escapeHtml(title)}</h2>
-            <div class="articles-grid large-card">${sectionPosts.map(post => card(post, lang, langDict)).join('')}</div>
+            <div class="articles-grid large-card articles-horizontal-scroll" aria-label="${escapeHtml(title)}" tabindex="0">
+                ${sectionPosts.map(post => card(post, lang, langDict)).join('')}
+            </div>
         </section>`;
 
     const content = `
