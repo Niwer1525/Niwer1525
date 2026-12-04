@@ -3,6 +3,8 @@ import { api } from '../panel.js';
 import { closeModals, showPopup } from '../utils/modals.js';
 import { createNotification } from '../utils/toast.js';
 
+let adminTopics = [];
+
 async function loadTablesList() {
     const sel = document.getElementById('tableSelector');
     if (!sel) return;
@@ -134,6 +136,132 @@ async function loadBlogPosts() {
     }
 }
 
+async function loadBlogTopics() {
+    const body = document.getElementById('blogTopicsTableBody');
+    const lang = document.documentElement.lang || 'en';
+    try {
+        const topics = await api(`/admin/blog/topics?lang=${encodeURIComponent(lang)}`);
+        adminTopics = Array.isArray(topics) ? topics : topics.topics || topics.items || [];
+
+        if (body) {
+            body.innerHTML = adminTopics.length ? adminTopics.map((topic) => `
+                <tr>
+                    <td class="no-wrap">${escapeHtml(topic.slug)}</td>
+                    <td class="no-wrap">${escapeHtml(topic.label_en)}</td>
+                    <td class="no-wrap">${escapeHtml(topic.label_fr)}</td>
+                    <td class="no-wrap">${escapeHtml(topic.post_count ?? 0)}</td>
+                    <td class="no-wrap">
+                        <button type="button" onclick="editBlogTopic('${escapeHtml(topic.slug)}')">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                        <button type="button" class="danger-button" onclick="openDeleteBlogTopicModal('${escapeHtml(topic.slug)}')">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('') : '<tr><td colspan="5" class="text-secondary">No blog topics found.</td></tr>';
+        }
+
+        updatePostTopicOptions();
+    } catch (error) {
+        console.error('Error loading blog topics:', error);
+        createNotification('Failed to load blog topics', 'error');
+        if (body) body.innerHTML = '<tr><td colspan="5" class="text-danger">Failed to fetch blog topics.</td></tr>';
+    }
+}
+
+function updatePostTopicOptions(selectedSlugs) {
+    ['createPostTopics', 'editPostTopics'].forEach((id) => {
+        const select = document.getElementById(id);
+        if (!select) return;
+        const selected = selectedSlugs ?? [...select.selectedOptions].map(option => option.value);
+        select.innerHTML = adminTopics.map((topic) => `
+            <option value="${escapeHtml(topic.slug)}">${escapeHtml(topic.label_en)} / ${escapeHtml(topic.label_fr)}</option>
+        `).join('');
+        [...select.options].forEach(option => { option.selected = selected.includes(option.value); });
+    });
+}
+
+function openCreateBlogTopicModal() {
+    const form = document.getElementById('blog-topic-popup-form');
+    form?.reset();
+    const slug = document.getElementById('blogTopicSlug');
+    if (slug) slug.disabled = false;
+    showPopup('blog-topic-popup');
+}
+window.openCreateBlogTopicModal = openCreateBlogTopicModal;
+
+function editBlogTopic(slug) {
+    const topic = adminTopics.find(item => item.slug === slug);
+    if (!topic) {
+        createNotification('Blog topic not found', 'error');
+        return;
+    }
+    document.getElementById('blogTopicSlug').value = topic.slug;
+    document.getElementById('blogTopicLabelEn').value = topic.label_en || '';
+    document.getElementById('blogTopicLabelFr').value = topic.label_fr || '';
+    document.getElementById('blogTopicSlug').disabled = true;
+    showPopup('blog-topic-popup');
+}
+window.editBlogTopic = editBlogTopic;
+
+/**
+ * Handle the form submission for creating or editing a blog topic
+ *
+ * @param {*} e The form submission event
+ * @returns The result of the form submission, or an error notification if it fails
+ */
+export async function saveBlogTopic(e) {
+    return handleFormSubmit(e, async (_form, formData) => {
+        const payload = {
+            slug: formData.get('slug') || document.getElementById('blogTopicSlug').value,
+            label_en: formData.get('label_en'),
+            label_fr: formData.get('label_fr')
+        };
+        await api('/admin/blog/topics/save', { method: 'POST', body: JSON.stringify(payload) });
+        closeModals();
+        await loadBlogTopics();
+    });
+}
+
+function openDeleteBlogTopicModal(slug) {
+    const topic = adminTopics.find(item => item.slug === slug);
+    if (!topic) {
+        createNotification('Blog topic not found', 'error');
+        return;
+    }
+
+    const modal = document.getElementById('delete-post-topic-popup');
+    if (!(modal instanceof HTMLElement)) {
+        createNotification('Unable to delete blog topic: modal is unavailable', 'error');
+        return;
+    }
+    modal.dataset.topicSlug = topic.slug;
+    showPopup('delete-post-topic-popup');
+}
+window.openDeleteBlogTopicModal = openDeleteBlogTopicModal;
+
+async function deleteBlogTopic() {
+    const modal = document.getElementById('delete-post-topic-popup');
+    const slug = modal?.dataset.topicSlug;
+    if (!slug) {
+        createNotification('Unable to delete blog topic: missing topic details', 'error');
+        return;
+    }
+
+    delete modal.dataset.topicSlug;
+    closeModals();
+    try {
+        await api(`/admin/blog/topics/${encodeURIComponent(slug)}`, { method: 'DELETE' });
+        await loadBlogTopics();
+        await loadBlogPosts();
+    } catch (error) {
+        console.error('Error deleting blog topic:', error);
+        createNotification(`Failed to delete topic "${slug}"`, 'error');
+    }
+}
+window.deleteBlogTopic = deleteBlogTopic;
+
 /**
  * Formats a URL string into a more readable label, optionally limiting its length and/or returning only the domain.
  * 
@@ -200,6 +328,9 @@ async function prepareEditBlogPost(id, slug) {
         if (postTitleEnInput) postTitleEnInput.value = post.title || '';
         if (postSummaryEnInput) postSummaryEnInput.value = post.summary || '';
         if (postContentEnInput) postContentEnInput.value = post.content_markdown || '';
+        const postTopicSlugs = (post.topics || []).map(topic => typeof topic === 'string' ? topic : topic.slug).filter(Boolean);
+        document.getElementById('edit-post-popup-form').dataset.topicsLoaded = String(Object.hasOwn(post, 'topics'));
+        updatePostTopicOptions(postTopicSlugs);
         if (postSources) {
             postSources.replaceChildren();
             (post.sources || []).forEach((source) => postSources.append(createPostSourceRow(source)));
@@ -227,6 +358,8 @@ export async function editBlogPost(e) {
         delete jsonBody.source_url;
         delete jsonBody.source_authors;
         jsonBody.sources = getPostSources(form);
+        const topics = formData.getAll('topics');
+        if (form.dataset.topicsLoaded === 'true' || topics.length) jsonBody.topics = topics;
         const result = await api(`/admin/blog/posts/update`, { method: 'POST', body: JSON.stringify(jsonBody), headers: { 'Content-Type': 'application/json' } });
         if (result.success) loadBlogPosts();
         closeModals();
@@ -282,6 +415,7 @@ export async function createBlogPost(e) {
         delete jsonBody.source_date;
         delete jsonBody.source_url;
         delete jsonBody.source_authors;
+        jsonBody.topics = formData.getAll('topics');
         const sources = getPostSources(form);
         if (sources.length) jsonBody.sources = sources;
 
@@ -362,4 +496,5 @@ window.removePostSource = removePostSource;
 export function loadAdminPanel() {
     loadTablesList();
     loadBlogPosts();
+    loadBlogTopics();
 }

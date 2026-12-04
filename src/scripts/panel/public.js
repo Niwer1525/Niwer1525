@@ -100,6 +100,34 @@ function setupDownloadRow(root, { releaseName, isPreRelease, description, repo, 
     return root;
 }
 
+/**
+ * Sets up the download jump bar with links to each repository.
+ * 
+ * @param {*} repositoriesEntries - An array of repository entries, where each entry is a tuple of [repoName, repoData].
+ */
+async function setupDownloadJumpBar(repositoriesEntries) {
+    const jumpBar = document.querySelector('.jump-bar .jump-links');
+    if (!jumpBar) return;
+
+    const fragment = document.createDocumentFragment();
+    repositoriesEntries.forEach(([repo]) => {
+        /* Create the <a> element */
+        const pill = document.createElement('a');
+        pill.href = `#repo-${repo}`;
+        pill.className = 'jump-pill';
+
+        /* Create the span */
+        const span = document.createElement('span');
+        span.textContent = repo;
+        pill.appendChild(span);
+
+        /* Append the pill to the fragment */
+        fragment.appendChild(pill);
+    });
+
+    jumpBar.replaceChildren(fragment);
+}
+
 export async function loadDownloads() {
     const grid = document.getElementById('downloads-grid');
     const repoTmpl = document.getElementById('tmpl-download-repo');
@@ -114,13 +142,19 @@ export async function loadDownloads() {
             return;
         }
 
-        const fragment = document.createDocumentFragment();
+        /* Setup download jumpbar */
+        await setupDownloadJumpBar(entries);
 
+        /* Setup download tables */
+        const fragment = document.createDocumentFragment();
         for (const [repo, data = {}] of entries) {
             const repoNode = repoTmpl.content.cloneNode(true);
-            repoNode.querySelector('.repo-name').textContent = repo;
-            const tbody = repoNode.querySelector('.repo-rows');
 
+            /* Set the name and id */
+            repoNode.querySelector('.download-repository').id = `repo-${repo}`;
+            repoNode.querySelector('.repo-name').textContent = repo;
+            
+            const tbody = repoNode.querySelector('.repo-rows');
             const tagMap = new Map((data.tags || []).map(t => [t.tag || t.name, t.message || '']));
             const rowsFragment = document.createDocumentFragment();
 

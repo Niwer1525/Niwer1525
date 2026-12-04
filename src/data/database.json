@@ -25,7 +25,7 @@
             "name": "bake_n_go",
             "video_id": "Tjjix8cpBXg",
             "links": { "https://git.niwer.dev/BakeNGo": "read" },
-            "tags": ["java", "javalin", "queryon", "lumen", "gradle", "html", "css", "js", "SQLite"]
+            "tags": ["java", "javalin", "queryon", "lumen", "gradle", "html", "css", "js", "SQLite", "Docker"]
         },
         {
             "name": "web_showcase",

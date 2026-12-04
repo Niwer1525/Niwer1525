@@ -92,26 +92,53 @@
 
 .articles-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 2rem;
     margin-bottom: 2rem;
 }
+
 .articles-grid.large-card {
     width: 100%;
-    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
     gap: 2.5rem;
 }
 
+.articles-grid.articles-horizontal-scroll {
+    display: flex;
+    align-items: stretch;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 0.5rem 0 1.25rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+}
+.articles-horizontal-scroll > article {
+    flex: 0 0 clamp(240px, calc((100% - 4.5rem) / 4), 320px);
+    scroll-snap-align: start;
+}
+
+.articles-grid.large-card.articles-horizontal-scroll {
+    gap: 2rem;
+}
+
+.articles-grid.large-card.articles-horizontal-scroll > article {
+    flex: 0 0 clamp(320px, calc((100% - 4rem) / 2), 480px);
+}
+
 article {
+    min-width: 0;
     background: var(--surface-glass);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
-    overflow: hidden;
+    overflow: clip;
     display: flex;
     flex-direction: column;
     transition: all var(--transition-speed);
     position: relative;
-    text-align: justify;
+    text-align: left;
+    overflow-wrap: anywhere;
 }
 
 article:hover {
@@ -175,12 +202,6 @@ article footer {
 
 .link-button {
     font-size: 0.9rem;
-}
-
-.project-tags {
-    font-size: 0.8rem;
-    color: var(--accent-color);
-    font-family: monospace;
 }
 
 .gist-card header {
@@ -248,13 +269,24 @@ article footer {
 .article-info {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
-    padding: 0.75rem 1.25rem;
+    gap: 1.2rem;
+    padding: 0.75rem 1rem;
     font-size: 0.8rem;
     color: var(--text-secondary);
     align-items: center;
     flex-shrink: 0;
+    flex-flow: wrap-reverse;
 }
+.article-tags {
+    align-items: center;
+    background: var(--surface-glass);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    padding: 0.35rem 0.75rem;
+    text-decoration: none;
+}
+
 
 .gist-file-count,
 .gist-date {

@@ -26,12 +26,12 @@ function renderLanguageSummary(files: GistFile[]) {
     };
 }
 
-function renderGist(gist: GistData): string {
+function renderGist(lang: string, gist: GistData): string {
     const files = Object.values(gist.files || {});
     const description = gist.description || 'Untitled Gist';
-    const date = new Date(gist.createdAt).toLocaleDateString('en-US', {
+    const date = new Date(gist.createdAt).toLocaleDateString(lang, {
         year: 'numeric',
-        month: 'short',
+        month: 'long',
         day: 'numeric'
     });
     const fileCount = files.length;
@@ -53,13 +53,13 @@ function renderGist(gist: GistData): string {
     `;
 }
 
-export function gists(langDict: Record<string, string> = {}, statistics: StatisticsData) {
+export function gists(lang: string, langDict: Record<string, string> = {}, statistics: StatisticsData) {
   const GISTS = statistics?.gh_gists || [];
 
   return `
         <section id="gists">
             <h2>Gists</h2>
-            <div id="gists-grid" class="articles-grid">${GISTS.map(renderGist).join('')}</div>
+            <div id="gists-grid" class="articles-grid">${GISTS.map((gist) => renderGist(lang, gist)).join('')}</div>
             <a class="button" href="https://gist.niwer.dev" target="_blank" rel="noopener noreferrer">${translate(langDict, 'explore.gists')}</a>
         </section>    
     `;

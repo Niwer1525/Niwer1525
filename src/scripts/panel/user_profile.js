@@ -94,4 +94,16 @@ export function loadProfileDetails() {
         btn2fa.title = has2FA ? '2FA Enabled (Click to disable)' : 'Enable 2FA';
         btn2fa.innerHTML = has2FA ? '<i class="fa-solid fa-shield"></i>' : '<i class="fa-solid fa-shield-halved"></i>';
     }
+
+    /* 2FA Code Input State (for export data) */
+    const exportCodeLabel = document.getElementById('export-data-2fa-code');
+    if (exportCodeLabel && panelState.account) {
+        const has2FA = Boolean(panelState.account.totpEnabled);
+        const exportCodeInput = exportCodeLabel.querySelector('input');
+        exportCodeLabel.classList.toggle('hidden', !has2FA);
+        if (exportCodeInput) {
+            exportCodeInput.disabled = !has2FA;
+            exportCodeInput.required = has2FA;
+        }
+    }
 }

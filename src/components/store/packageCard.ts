@@ -23,7 +23,7 @@ export async function renderPackageCard(pkg: PackageData, { lang, langDict, defa
     const images = Array.isArray(pkg.images) && pkg.images.length > 0 
         ? pkg.images 
         : (pkg.image ? [pkg.image] : []);
-
+    
     const carouselHtml = images.length > 0 ? `
         <div class="image-carousel">
             <div class="carousel-track">
@@ -52,9 +52,7 @@ export async function renderPackageCard(pkg: PackageData, { lang, langDict, defa
     ` : '';
 
     const isSubscription = pkg.payment_type === 'subscription';
-    const buttonLabel = isSubscription
-        ? translate(langDict, 'btn.subscribe_now')
-        : translate(langDict, 'btn.buy_now');
+    const buttonLabel = isSubscription ? translate(langDict, 'btn.subscribe_now') : translate(langDict, 'btn.buy_now');
 
     return `
         <article class="store-package-card" data-package-id="${pkg.id}" ${pkg.price_id ? `data-price-id="${pkg.price_id}"` : ''}>

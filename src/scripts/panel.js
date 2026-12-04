@@ -122,7 +122,7 @@ export async function api(path, options = {}) {
             if (attempt === 0 && retryable && (error.status === 401 || error.status === 403)
             && panelState.refreshToken && await refreshSession()) continue;
 
-            console.error('API request failed:', error, { path, options, status: error.status });
+            console.error('API request failed:', error, { path, method: options.method || 'GET', status: error.status });
             throw error;
         }
     }

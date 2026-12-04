@@ -20,19 +20,16 @@ export async function render(lang: string, langDict: LangDict): Promise<string> 
 			<h1>${translate(langDict, 'title.legal')}</h1>
 			${copyrightHtml}
 		</section>
-		<hr>
 		<!-- Terms Of Service -->
 		<section id="terms_of_service" class="text-content">
 			<h2>${translate(langDict, 'btn.terms_of_service')}</h2>
 			${tosHtml}
 		</section>
-		<hr>
 		<!-- Terms of Sale -->
 		<section id="terms_of_sale" class="text-content">
 			<h2>${translate(langDict, 'btn.terms_of_sale')}</h2>
 			${termsOfSaleHtml}
 		</section>
-		<hr>
 		<!-- Privacy Policy -->
 		<section id="privacy_policy" class="text-content">
 			<h2>${translate(langDict, 'btn.privacy_policy')}</h2>
