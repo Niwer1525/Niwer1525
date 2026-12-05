@@ -186,7 +186,9 @@ select {
 }
 select[multiple] {
     height: 100px;
+    max-height: 500px;
     overflow-y: auto;
+    resize: vertical;
     display: flex;
     flex-direction: column;
     flex-wrap: wrap;
