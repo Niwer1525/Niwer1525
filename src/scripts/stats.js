@@ -168,7 +168,17 @@ function renderFilteredWakaChart() {
             datasets: [{
                 data: LANGUAGES.map(language => language.percent),
                 backgroundColor: LANGUAGES.map(language => LANGUAGE_COLORS[language.name] || DEFAULT_LANGUAGE_COLOR),
-                hoursData: LANGUAGES.map(language => language.digital || ''),
+                hoursData: LANGUAGES.map(language => {
+                    // return language.digital || '';
+
+                    /* Compute the time spent on this language */
+                    const hours = language.hours || 0;
+                    const minutes = language.minutes || 0;
+                    if (hours === 0 && minutes === 0) return ''; // If both hours and minutes are zero, return an empty string
+                    if (hours === 0) return `${minutes}m`; // If hours is zero, return only minutes
+                    if (minutes === 0) return `${hours}h`; // If minutes is zero, return only hours
+                    return (language.hours || 0) + "h " + (language.minutes || 0) + "m"; // If both hours and minutes are non-zero, return both
+                }),
                 borderWidth: 0,
                 cutout: '70%',
                 radius: '90%',
@@ -189,7 +199,12 @@ function renderFilteredWakaChart() {
                     titleColor: getCSSVar('--text-primary'),
                     bodyColor: getCSSVar('--text-secondary'),
                     callbacks: {
-                        label: item => `${item.label}: ${item.dataset.hoursData[item.dataIndex]} (${item.raw.toFixed(1)}%)`
+                        label: item => {
+                            const time = item.dataset.hoursData[item.dataIndex] || '';
+                            const percent = item.raw.toFixed(1) || '';
+                            const timeLabel = time != '' ? time + ' ' : '';
+                            return `${item.label}: ${timeLabel}(${percent}%)`;
+                        }
                     }
                 }
             }

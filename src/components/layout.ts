@@ -33,7 +33,7 @@ function addStylesheets(stylesheets: string[]): string {
         .join('\n');
 }
 
-function layout({ title = 'Default Title', description = '', canonical = '', lang = 'en', body = '', headCss = [], scripts = ['/js/public.js'], headScripts = [] }: LayoutOptions): string {
+function layout({ title = 'Default Title', description = '', canonical = '', lang = 'en', body = '', headCss = [], scripts = ['/js/common.js'], headScripts = [] }: LayoutOptions): string {
     const SEASONAL = seasonal();
     return `
         <!DOCTYPE html>
@@ -85,7 +85,7 @@ export function emptyLayout({ lang = 'en', langDict = {}, title, description, ca
     });
 }
 
-export function defaultLayout({ page = 'index', lang = 'en', langDict = {}, title, description, canonical, content = '', headCss = [], scripts = ['/js/public.js'], headScripts = [] }: PageLayoutOptions): string {
+export function defaultLayout({ page = 'index', lang = 'en', langDict = {}, title, description, canonical, content = '', headCss = [], scripts = ['/js/common.js'], headScripts = [] }: PageLayoutOptions): string {
     return layout({
         title,
         description,

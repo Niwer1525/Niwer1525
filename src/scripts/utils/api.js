@@ -1,5 +1,12 @@
 export const API_BASE = process.env.API_BASE_URL || 'https://panel.niwer.dev';
 
+/**
+ * Makes an API request to the specified path with the given options.
+ * 
+ * @param {*} path - The API endpoint path to request. 
+ * @param {*} options - The options for the fetch request, including method, headers, body, and responseType.
+ * @returns {Promise<*>} A promise that resolves with the response payload or rejects with an error.
+ */
 export async function apiRequest(path, options = {}) {
     const { responseType, ...fetchOptions } = options;
     const headers = new Headers(options.headers || {});

@@ -3,6 +3,11 @@ import { createNotification } from './utils/toast.js';
 /* Environement variables */
 export const CONFIRMATION_PHRASE = 'DELETE MY ACCOUNT';
 
+/**
+ * Executes the provided callback function when the DOM is fully loaded. If the DOM is already loaded, it executes the callback immediately.
+ * 
+ * @param {*} callback - The function to be executed when the DOM is ready. 
+ */
 export function onDomReady(callback) {
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', callback, { once: true });
@@ -12,6 +17,12 @@ export function onDomReady(callback) {
     callback();
 }
 
+/**
+ * Returns the current page path, excluding any language prefix and file extension. If the path is empty, it returns '/'.
+ * 
+ * @param {*} pathname - The pathname to process. Defaults to the current window location's pathname.
+ * @returns {string} The processed page path.
+ */
 export function getPagePath(pathname = window.location.pathname) {
     const path = pathname
         .replace(/^\/[a-z]{2}(-[a-z]{2})?(?=\/|$)/i, '')

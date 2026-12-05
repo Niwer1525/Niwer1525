@@ -1,2 +1,2 @@
-import './public.js';
+import './common.js';
 import '../stats.js';
