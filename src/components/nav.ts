@@ -1,4 +1,4 @@
-import { getAccessClassForType, translate } from '../utils.ts';
+import { escapeHtml, getAccessClassForType, translate } from '../utils.ts';
 import type { JumpLink, LangDict, NavButton } from '../types.ts';
 
 function getHrefForPage(page: string, lang: string) {
@@ -104,12 +104,18 @@ export function jumpBar(langDict: LangDict, hoverLabel = 'Sub Sections', title: 
             <nav class="jump-bar" aria-label="${hoverLabel}">
                 <span class="jump-title">${title}:</span>
                 <div class="jump-links">
-                    ${jumpLinks.map(link => `
-                        <a href="#${link.id}" class="jump-pill">
-                            <span>${link.label}</span>
-                            ${link.count ? `<small>${link.count}</small>` : ''}
-                        </a>
-                    `).join('')}
+                    ${jumpLinks.map(link => {
+                        const dataAttrs = Object.entries(link.data ?? {})
+                            .map(([key, val]) => ` data-${key.replace(/^data-/, '')}="${escapeHtml(val)}"`)
+                            .join('');
+                        
+                        return `
+                            <a href="#${link.id}" class="jump-pill"${dataAttrs}>
+                                <span>${link.label}</span>
+                                ${link.count ? `<small>${link.count}</small>` : ''}
+                            </a>
+                        `;
+                    }).join('')}
                 </div>
             </nav>
         </div>

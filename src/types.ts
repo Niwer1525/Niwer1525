@@ -24,6 +24,7 @@ export interface JumpLink {
     id: string;
     label: string;
     count?: number;
+    data?: Record<string, string>;
 }
 
 export interface SeasonalData {

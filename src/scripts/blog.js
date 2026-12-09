@@ -60,8 +60,71 @@ async function submitReaction(slug, lang, type) {
     return (await response.json()).reactions;
 }
 
+function getTopicFromQuery() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('topic') || 'all';
+}
+
+function setTopicInQuery(selectedTopic) {
+    const url = new URL(window.location.href);
+    url.hash = ''; // Strip anchor fragment so URLs stay consistent
+
+    /* Update the query parameters */
+    if (!selectedTopic || selectedTopic === 'all') url.searchParams.delete('topic');
+    else url.searchParams.set('topic', selectedTopic);
+
+    /* Update the URL in the browser's address bar */
+    const nextHref = `${url.pathname}${url.search}`;
+    const currentHref = `${window.location.pathname}${window.location.search}`;
+    if (nextHref !== currentHref) history.replaceState(null, '', nextHref);
+}
+
+function applyTopicFilter(selectedTopic) {
+    const normalized = selectedTopic || 'all';
+    const articles = document.querySelectorAll('#all-filterable-posts article[data-topics]'); // Select articles within the filtered-posts section
+
+    /* Apply the topic filter to each article */
+    articles.forEach((article) => {
+        const topics = (article.dataset.topics || '').split(/\s+/).filter(Boolean);
+        const matches = normalized === 'all' || topics.includes(normalized);
+        article.classList.toggle('hidden', !matches);
+    });
+
+    /* Update the active state of the filter buttons (Not yet implemented in the CSS) */
+    // document.querySelectorAll('[data-filter-topic]').forEach((el) => {
+    //     const isActive = el.dataset.filterTopic === normalized;
+    //     el.classList.toggle('is-active', isActive);
+    //     el.setAttribute('aria-pressed', String(isActive));
+    // });
+}
+
+function initTopicFilters() {
+    const filterItems = document.querySelectorAll('[data-filter-topic]');
+    if (!filterItems.length) return;
+
+    /* Add event listeners to the filter buttons */
+    filterItems.forEach((item) => {
+        item.addEventListener('click', (event) => {
+            const selectedTopic = item.dataset.filterTopic || 'all';
+            applyTopicFilter(selectedTopic); // Apply the filter immediately
+            setTopicInQuery(selectedTopic); // Update the URL query parameter
+        });
+    });
+
+    /* Restore filter from query on initial load */
+    applyTopicFilter(getTopicFromQuery());
+
+    /* Handle back/forward navigation */
+    window.addEventListener('popstate', () => {
+        applyTopicFilter(getTopicFromQuery());
+    });
+}
+
 /* On document loaded */
 onDomReady(async () => {
+    /* Initialize topic filters */
+    initTopicFilters();
+
     /* Handle specific loading action depending on the current path */
     const currentPath = getPagePath();
 

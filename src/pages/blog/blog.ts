@@ -6,8 +6,9 @@ import { escapeHtml, translate } from '../../utils.ts';
 
 function card(post: BlogPost, lang: string, langDict: LangDict): string {
     const topics = post.topics || [];
+    const topicSlugs = topics.map(topic => escapeHtml(topic.slug)).join(' ');
     return `
-        <article>
+        <article data-topics="${topicSlugs}">
             <header><h2>${escapeHtml(post.title)}</h2></header>
             <main><p>${escapeHtml(post.summary || '')}</p></main>
             ${topics.length ? `<div class="article-info">${topics.map(topic => `<span class="article-tags">${escapeHtml(topic.label)}</span>`).join('')}</div>` : ''}
@@ -36,6 +37,17 @@ export async function fetchPosts(apiBaseUrl: string, lang: string): Promise<Blog
     return (Array.isArray(data) ? data : (data as { posts?: BlogPost[] }).posts ?? []) as BlogPost[];
 }
 
+function renderSection(lang: string, langDict: LangDict, id: string, title: string, sectionPosts: BlogPost[]) {
+    return `
+        <section id="${id}">
+            <h2>${escapeHtml(title)}</h2>
+            <div class="articles-grid large-card articles-horizontal-scroll" aria-label="${escapeHtml(title)}" tabindex="0">
+                ${sectionPosts.map(post => card(post, lang, langDict)).join('')}
+            </div>
+        </section>`
+    ;
+}
+
 /**
  * Renders the blog page with a list of posts.
  */
@@ -58,22 +70,15 @@ export function render(lang = 'en', langDict: LangDict = {}, { apiBaseUrl = '' }
     const topics = [...topicGroups.values()].sort((a, b) => a.topic.label.localeCompare(b.topic.label, lang));
     const rssUrl = `${apiBaseUrl}/blog/rss?lang=${encodeURIComponent(lang)}`;
 
-    const renderSection = (id: string, title: string, sectionPosts: BlogPost[]) => `
-        <section id="${id}">
-            <h2>${escapeHtml(title)}</h2>
-            <div class="articles-grid large-card articles-horizontal-scroll" aria-label="${escapeHtml(title)}" tabindex="0">
-                ${sectionPosts.map(post => card(post, lang, langDict)).join('')}
-            </div>
-        </section>`;
-
     const content = `
         ${jumpBar(langDict, translate(langDict, 'blog.topic.filters'), translate(langDict, 'blog.topic.filter_title'), [
-            { id: 'all-posts', label: translate(langDict, 'blog.topic.all'), count: sortedPosts.length },
             { id: 'latest-posts', label: translate(langDict, 'blog.topic.latest'), count: latestPosts.length },
+            { id: 'all-filterable-posts', label: translate(langDict, 'blog.topic.all'), count: sortedPosts.length, data: { 'filter-topic': 'all' } },
             ...topics.map(({ topic, posts: topicPosts }) => ({
-                id: `topic-${topic.slug}`,
+                id: `all-filterable-posts`,
                 label: escapeHtml(topic.label),
-                count: topicPosts.length
+                count: topicPosts.length,
+                data: { 'filter-topic': topic.slug }
             }))
         ])}
         <section>
@@ -86,13 +91,13 @@ export function render(lang = 'en', langDict: LangDict = {}, { apiBaseUrl = '' }
                 </button>
             </div>
             ${sortedPosts.length ? `
-                ${renderSection('all-posts', translate(langDict, 'blog.topic.all'), sortedPosts)}
-                ${renderSection('latest-posts', translate(langDict, 'blog.topic.latest'), latestPosts)}
-                ${topics.map(({ topic, posts: topicPosts }) => renderSection(
-                    `topic-${topic.slug}`,
-                    topic.label,
-                    topicPosts
-                )).join('')}
+                ${renderSection(lang, langDict, 'latest-posts', translate(langDict, 'blog.topic.latest'), latestPosts)}
+                <section id="all-filterable-posts">
+                    <h2>${translate(langDict, 'blog.topic.all')}</h2>
+                    <div class="articles-grid large-card" aria-label="${escapeHtml(translate(langDict, 'blog.topic.all'))}">
+                        ${sortedPosts.map(post => card(post, lang, langDict)).join('')}
+                    </div>
+                </section>
             ` : `<h4>${translate(langDict, 'blog.no_posts')}</h4>`}
         </section>`;
 
