@@ -81,7 +81,7 @@ async function loadBlogPosts() {
             return;
         }
 
-        body.innerHTML = posts.map((post) => `
+        body.innerHTML = posts.filter(post => post.status !== 'DELETED').map(post => `
             <tr>
                 <td class="no-wrap">${escapeHtml(post.slug)}</td>
                 <td class="no-wrap">${escapeHtml(post.lang)}</td>
@@ -307,6 +307,7 @@ async function prepareEditBlogPost(id, slug) {
 
     const postIdInput = document.getElementById('editPostId');
     const postSlugInput = document.getElementById('editPostSlug');
+    const postCreatedAtInput = document.getElementById('editPostCreatedAt');
     const postScheduledAtInput = document.getElementById('editPostScheduledAt');
     const postTitleEnInput = document.getElementById('editPostTitle');
     const postSummaryEnInput = document.getElementById('editPostSummary');
@@ -317,20 +318,25 @@ async function prepareEditBlogPost(id, slug) {
         const post = await api(`/admin/blog/posts/${encodeURIComponent(id)}`);
         if (!post) throw new Error('Blog post not found');
 
-        // Show the scheduled at field if the post has a scheduled date
+        /* Show the scheduled at field if the post has a scheduled date */
         const postScheduledAtLabel = document.getElementById('editPostScheduledAtLabel');
-        if (postScheduledAtLabel && post.status.toUpperCase() === 'SCHEDULED' && post.published_at) postScheduledAtLabel.classList.remove('hidden');
-
-        // Populate the form fields with the existing blog post data
+        if (postScheduledAtLabel /* && post.status.toUpperCase() === 'SCHEDULED' && post.published_at */) postScheduledAtLabel.classList.remove('hidden');
+        
+        /* Populate the form fields with the existing blog post data */
         if (postIdInput) postIdInput.value = post.id || '';
         if (postSlugInput) postSlugInput.value = post.slug || '';
-        if (postScheduledAtInput) postScheduledAtInput.value = post.scheduled_at || '';
+        if (postCreatedAtInput) postCreatedAtInput.value = post.created_at || '';
+        if (postScheduledAtInput) postScheduledAtInput.value = post.published_at || '';
         if (postTitleEnInput) postTitleEnInput.value = post.title || '';
         if (postSummaryEnInput) postSummaryEnInput.value = post.summary || '';
         if (postContentEnInput) postContentEnInput.value = post.content_markdown || '';
+
+        /* Topics */
         const postTopicSlugs = (post.topics || []).map(topic => typeof topic === 'string' ? topic : topic.slug).filter(Boolean);
         document.getElementById('edit-post-popup-form').dataset.topicsLoaded = String(Object.hasOwn(post, 'topics'));
         updatePostTopicOptions(postTopicSlugs);
+
+        /* Sources */
         if (postSources) {
             postSources.replaceChildren();
             (post.sources || []).forEach((source) => postSources.append(createPostSourceRow(source)));

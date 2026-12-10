@@ -11,9 +11,14 @@ export function editPostModal(langDict: LangDict) {
 			<i class="fa-solid fa-link"></i>
 			<input type="text" name="slug" id="editPostSlug" required placeholder="debian-or-fedora">
 		</label>
+		<label>
+			<i class="fa-solid fa-calendar"></i>
+			<input type="datetime-local" id="editPostCreatedAt" step="any" disabled>
+			<span class="text-secondary">${translate(langDict, 'form.edit_post.description.created_at')}</span>
+		</label>
         <label class="hidden" id="editPostScheduledAtLabel">
 			<i class="fa-solid fa-calendar"></i>
-            <input type="datetime-local" name="scheduled_at" id="editPostScheduledAt">
+            <input type="datetime-local" name="scheduled_at" id="editPostScheduledAt" step="any">
             <span class="text-secondary">${translate(langDict, 'form.edit_post.description.scheduled_at')}</span>
 		</label>
         <label>
