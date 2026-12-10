@@ -43,17 +43,15 @@ tr:hover td {
     list-style: none;
     margin: 0;
     padding: 0;
-}
-.blog-sources-list li {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-}
-.blog-sources-list a {
-    overflow-wrap: anywhere;
-}
-.blog-sources-list small {
     color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+.blog-sources-list > li,
+.blog-sources-list a {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* Ensure the asset cell has room and doesn't get squeezed */

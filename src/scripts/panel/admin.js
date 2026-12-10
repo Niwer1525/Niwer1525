@@ -85,13 +85,11 @@ async function loadBlogPosts() {
             <tr>
                 <td class="no-wrap">${escapeHtml(post.slug)}</td>
                 <td class="no-wrap">${escapeHtml(post.lang)}</td>
-                <td class="no-wrap">${escapeHtml(post.title)}</td>
-                <td class="no-wrap">${escapeHtml(post.summary)}</td>
                 <td class="no-wrap blog-sources-cell">${renderBlogSources(post.sources)}</td>
                 <td class="no-wrap">${escapeHtml(post.status)}</td>
-                <td class="no-wrap">${escapeHtml(post.published_at || 'N/A')}</td>
-                <td class="no-wrap">${escapeHtml(post.created_at)}</td>
-                <td class="no-wrap">${escapeHtml(post.updated_at)}</td>
+                <td class="no-wrap">${renderDate(post.published_at || 'N/A')}</td>
+                <td class="no-wrap">${renderDate(post.updated_at || 'N/A')}</td>
+                <td class="no-wrap">${escapeHtml(post.view_count || '0')}</td>
                 <td class="no-wrap">
                     ${post.status.toUpperCase() !== 'DELETED' ? `
                         <button onclick="prepareEditBlogPost('${escapeHtml(post.id)}', '${escapeHtml(post.slug)}')">
@@ -111,28 +109,38 @@ async function loadBlogPosts() {
     }
 
     function renderBlogSources(sources) {
-        if (!Array.isArray(sources) || !sources.length) return '<span class="text-secondary">N/A</span>';
+        if (!Array.isArray(sources) || !sources.length) return '<span class="text-secondary">N/A</span>'; // If no sources, display "N/A" in a muted style.
 
-        return `<ul class="blog-sources-list">${sources.map((source) => {
-            const date = escapeHtml(source?.date || '');
-            const url = String(source?.url || '');
-            const authors = Array.isArray(source?.authors) ? source.authors.filter(Boolean).join(', ') : '';
-            let link = escapeHtml(formatUrlLabel(url));
+        return `<ul class="blog-sources-list">
+            ${sources.map((source) => {
+                const date = escapeHtml(source?.date || '');
+                const url = String(source?.url || '');
+                const authors = Array.isArray(source?.authors) ? source.authors.filter(Boolean).join(', ') : '';
 
-            try {
-                const parsedUrl = new URL(url);
-                if (['http:', 'https:'].includes(parsedUrl.protocol))
+                /* Format the URL as a link, if it's a valid URL. */
+                let link = escapeHtml(formatUrlLabel(url, { onlyDomain: true }));
+                try {
+                    const parsedURL = new URL(url);
+                    if (!['http:', 'https:'].includes(parsedURL.protocol)) return; // Skip non-http(s) URLs.
+
+                    /* Create the link with the parsed URL. */
                     link = `
-                        <a href="${escapeHtml(parsedUrl.href)}" title="${escapeHtml(parsedUrl.href)}" target="_blank" rel="noopener noreferrer">
-                            ${escapeHtml(formatUrlLabel(url))}
+                        <a href="${escapeHtml(parsedURL.href)}" title="${escapeHtml(parsedURL.href)}" target="_blank" rel="noopener noreferrer">
+                            ${link}
                         </a>
                     `;
-            } catch {
-                // Display malformed source URLs as text.
-            }
+                } catch {
+                    // Display malformed source URLs as text.
+                }
 
-            return `<li><span>${date}</span> ${link}${authors ? `<small>${escapeHtml(authors)}</small>` : ''}</li>`;
-        }).join('')}</ul>`;
+                return `
+                <li>
+                    ${link}
+                    at <span title="${date}">${date}</span>
+                    ${authors ? `by ${escapeHtml(authors)}` : ''}
+                </li>`;
+            }).join('')}
+        </ul>`;
     }
 }
 
@@ -300,6 +308,25 @@ function formatUrlLabel(urlString, { maxLength = 45, onlyDomain = false } = {}) 
         return urlString.length > maxLength ? `${urlString.slice(0, maxLength - 1)}…` : urlString;
     }
 }
+
+/**
+ * Renders a date string in a human-readable format based on the provided language.
+ * 
+ * @param val The date string to be formatted. 
+ * @param lang The language code used for formatting the date (e.g., 'en' for English, 'fr' for French).
+ * @returns A string containing the formatted date wrapped in a span element with a calendar icon.
+ */
+function renderDate(val, lang) {
+    const d = new Date(val);
+    if(isNaN(d.getTime())) return escapeHtml(val || '')
+        
+    return `
+        <span class="text-secondary">
+            ${d.toLocaleDateString(lang, { year: 'numeric', month: 'short', day: 'numeric' })}
+        </span>
+    `;
+}
+
 
 async function prepareEditBlogPost(id, slug) {
     if (!id) return;
