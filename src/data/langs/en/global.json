@@ -32,6 +32,7 @@
     "explore.gists": "See my other Gists",
     "btn.create_post": "Create a post",
     "btn.create_topic": "Create a topic",
+    "btn.remove_file": "Remove file",
 
     "btn.title.enable2fa": "Enable Two-Factor Authentication",
     "btn.title.edit_profile": "Edit Profile",
@@ -100,6 +101,7 @@
     "_comment_form": "Forms",
     "modal.login": "Sign In",
     "modal.register": "Register",
+    "form.contact.drop": "Drop files here or click to choose",
     "form.auth.login.title": "Sign in to your account",
     "form.auth.register.title": "Create an account",
     "form.auth.login.action": "Sign In",

@@ -17,10 +17,15 @@ export function contactModal(langDict: LangDict) {
         <i class="fa fa-comment"></i>
         <textarea name="message" placeholder="Message" required></textarea>
     </label>
-    <label>
+    <label class="file-drop">
         <i class="fa fa-paperclip"></i>
-        <input type="file" name="attachment" multiple accept=".pdf,.doc,.docx,.txt,image/*">
+        <div>
+            <small>${translate(langDict, 'form.contact.drop')}</small>
+            <small>PDF, DOC, DOCX, TXT, images</small>
+        </div>
+        <input type="file" name="attachment" multiple accept=".pdf,.doc,.docx,.txt,image/*" data-remove-label="${translate(langDict, 'btn.remove_file')}">
     </label>
+    <ul class="file-list" aria-live="polite"></ul>
     <button type="submit"><i class="fa fa-paper-plane"></i>${translate(langDict, 'btn.send')}</button>
     <hr>
     <a href="mailto:contact@niwer.dev" class="button">

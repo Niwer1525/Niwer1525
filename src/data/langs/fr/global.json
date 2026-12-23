@@ -29,6 +29,7 @@
     "btn.run_query": "Exécuter la requête",
     "btn.create_post": "Créer un article",
     "btn.create_topic": "Créer un sujet",
+    "btn.remove_file": "Supprimer le fichier",
 
     "btn.title.enable2fa": "Activer l'authentification à deux facteurs",
     "btn.title.edit_profile": "Modifier le profil",
@@ -99,6 +100,7 @@
     "_comment_form": "Forms",
     "modal.login": "Se connecter",
     "modal.register": "S'inscrire",
+    "form.contact.drop": "Déposez les fichiers ici ou cliquez pour choisir",
     "form.auth.login.title": "Connectez-vous à votre compte",
     "form.auth.register.title": "Créer un compte",
     "form.auth.login.action": "Se connecter",
