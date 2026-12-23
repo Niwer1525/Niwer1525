@@ -4,7 +4,6 @@ import { basicModal } from './modal.ts';
 
 export function contactModal(langDict: LangDict) {
   return basicModal(langDict, 'contact-popup', false, `
-    <input type="hidden" name="access_key" value="f18de961-019b-4e2a-ad3d-dffbb5136e1f">
     <h2>${translate(langDict, 'form.contact.title')}</h2>
     <label>
         <i class="fa fa-user"></i>
@@ -17,6 +16,10 @@ export function contactModal(langDict: LangDict) {
     <label>
         <i class="fa fa-comment"></i>
         <textarea name="message" placeholder="Message" required></textarea>
+    </label>
+    <label>
+        <i class="fa fa-paperclip"></i>
+        <input type="file" name="attachment" multiple accept=".pdf,.doc,.docx,.txt,image/*">
     </label>
     <button type="submit"><i class="fa fa-paper-plane"></i>${translate(langDict, 'btn.send')}</button>
     <hr>

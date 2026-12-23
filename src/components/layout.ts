@@ -116,7 +116,7 @@ export function panelLayout({ page = 'panel', lang = 'en', langDict = {}, title,
             <main>
                 ${content}
                 ${contactModal(langDict)}
-                ${authModal(langDict)}
+                ${authModal(lang, langDict)}
                 ${logoutModal(langDict)}
             </main>
             ${footer(lang, langDict, seasonal())}

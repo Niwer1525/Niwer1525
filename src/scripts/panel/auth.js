@@ -102,7 +102,10 @@ async function logout() {
     clearSession();
     updateAuthenticatedVisibility();
     createNotification('Logged out');
-    setTimeout(() => window.location.href = '/panel', 500);
+    setTimeout(() => {
+        const lang = document.querySelector('html')?.getAttribute('lang') || 'en';
+        window.location.href = lang === 'fr' ? '/fr/panel' : '/panel'; // Redirect to the appropriate panel depending on the language
+    }, 500);
 }
 window.logout = logout;
 

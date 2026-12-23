@@ -39,9 +39,10 @@ function twoFactorAuth(langDict: LangDict): string {
 	`
 }
 
-function register(langDict: LangDict): string {
+function register(lang: string, langDict: LangDict): string {
 	return `
 		<h2>${translate(langDict, "form.auth.register.title")}</h2>
+		<input type="hidden" name="lang" value="${lang}">
 		<label>
 			<i class="fa fa-user"></i>
 			<input type="text" name="username" required placeholder="JoeDalton_">
@@ -65,9 +66,9 @@ function register(langDict: LangDict): string {
 	`;
 }
 
-export function authModal(langDict: LangDict) {
+export function authModal(lang: string, langDict: LangDict) {
 	return multiTabModal(langDict, 'auth-popup', false, [
 		{ id: 'login', titleKey: 'modal.login', content: login(langDict), isActive: true },
-		{ id: 'register', titleKey: 'modal.register', content: register(langDict) }
+		{ id: 'register', titleKey: 'modal.register', content: register(lang, langDict) }
 	], twoFactorAuth(langDict));
 }
