@@ -23,7 +23,7 @@ export async function render(lang: string, langDict: Record<string, string> = {}
                     ${translate(langDict, 'btn.run_query')}
                 </button>
             </div>
-            <div class="flex-center-wrap">
+            <div class="flex-center">
                 <textarea class="badge-card large-card" id="adminSql" rows="4" maxlength="2000" placeholder="SELECT * FROM Account LIMIT 10"></textarea>
                 <textarea class="badge-card large-card" id="adminSqlResult" readonly placeholder="${translate(langDict, 'sql_placeholder_results')}"></textarea>
             </div>

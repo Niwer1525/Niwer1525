@@ -4,6 +4,11 @@
     justify-content: center;
     gap: 1.5rem;
 }
+.flex-center {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
 
 .badge-card {
     background: var(--surface-glass);
