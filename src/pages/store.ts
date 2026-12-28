@@ -124,7 +124,6 @@ export async function render(lang = 'en', langDict: LangDict = {}, { apiBaseUrl 
     /* The main content */
     const content = `
         ${jumpLinks.length > 0 ? jumpBar(langDict, 'Store Sections', translate(langDict, 'store.categories'), jumpLinks) : ''}
-        ${sectionsHtml || noPackageHtml}
         <section>
             ${sectionAlert(
                 'fa-solid fa-basket-shopping', 
@@ -137,6 +136,7 @@ export async function render(lang = 'en', langDict: LangDict = {}, { apiBaseUrl 
                 `
         )}
         </section>
+        ${sectionsHtml || noPackageHtml}
     `;
 
     return defaultLayout({
