@@ -15,17 +15,28 @@ const defaultPanelState = {
     entitlements: [],
 };
 
+const state = loadState(defaultPanelState);
+
 /**
  * A Proxy object that wraps the panel state, allowing for automatic saving to localStorage whenever a property is set.
  * This ensures that the application state persists across page reloads and sessions.
  */
-export const panelState = new Proxy(loadState(defaultPanelState), {
+export const panelState = new Proxy(state, {
     set(target, prop, value) {
         target[prop] = value;
         saveState(target);
         return true;
     }
 });
+
+export function syncFromStorage(saved) {
+    state.account = saved?.account ?? null;
+    state.token = saved?.token ?? '';
+    state.userToken = saved?.userToken ?? '';
+    state.refreshToken = saved?.refreshToken ?? '';
+    state.entitlements = saved?.entitlements ?? [];
+    updateAuthenticatedVisibility();
+}
 
 function getTokenFromURL() {
     const urlParams = new URLSearchParams(window.location.search);
@@ -90,7 +101,7 @@ export function updateAuthenticatedVisibility() {
     }
 
     /* Access control */
-    const isAdmin = !!panelState.token || panelState.account?.administrator;
+    const isAdmin = Boolean(panelState.account?.administrator);
     const isUser = !!panelState.userToken || !!panelState.account;
     const isBuyer = isUser && panelState.entitlements.length > 0;
     document.querySelectorAll('.auth-required').forEach((el) => el.classList.toggle('hidden', !isUser));
