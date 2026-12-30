@@ -182,6 +182,7 @@
     "_comment_downloads": "Downloads",
     "downloads.loading": "Chargement des téléchargements...",
     "downloads.release": "Release",
+    "downloads.release_date": "Date de sortie",
     "downloads.prerelease": "Pre-Release",
     "downloads.asset": "Fichier",
     "downloads.description": "Description",

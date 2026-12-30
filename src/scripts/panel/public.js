@@ -68,8 +68,9 @@ export async function loadPublicServers() {
  * @param {*} param1 - An object containing download properties such as releaseName, isPreRelease, assetName, description, repo, and assetId.
  * @returns {HTMLElement} The populated row element.
  */
-function setupDownloadRow(root, { releaseName, isPreRelease, description, repo, assets }) {
+function setupDownloadRow(root, { releaseDate, releaseName, isPreRelease, description, repo, assets }) {
     root.querySelector('.row-release').textContent = releaseName;
+    root.querySelector('.row-release-date').textContent = releaseDate;
     root.querySelector('.row-prerelease').textContent = isPreRelease ? 'Yes' : 'No';
     root.querySelector('.row-desc').textContent = description;
 
@@ -159,6 +160,7 @@ export async function loadDownloads() {
             const rowsFragment = document.createDocumentFragment();
 
             (data.releases || []).forEach(rel => {
+                const releaseDate = rel.publishedAt ? new Date(rel.publishedAt).toLocaleDateString(document.documentElement.lang, { year: 'numeric', month: 'short', day: 'numeric' }) : '-';
                 const tag = rel.tagName || rel.tag_name;
                 const desc = tagMap.get(tag) || rel.body || '-';
                 const assets = (rel.assets || []).filter(a => a?.name);
@@ -166,6 +168,7 @@ export async function loadDownloads() {
                 if (assets.length === 0) return;
 
                 const rowNode = setupDownloadRow(rowTmpl.content.cloneNode(true), {
+                    releaseDate,
                     releaseName: rel.name || tag || 'Unreleased',
                     isPreRelease: Boolean(rel.prerelease),
                     description: desc,

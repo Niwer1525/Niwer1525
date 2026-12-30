@@ -184,6 +184,7 @@
     "_comment_downloads": "Downloads",
     "downloads.loading": "Loading downloads...",
     "downloads.release": "Release",
+    "downloads.release_date": "Release Date",
     "downloads.prerelease": "Pre-Release",
     "downloads.asset": "Asset",
     "downloads.description": "Description",

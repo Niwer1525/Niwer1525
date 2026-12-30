@@ -18,14 +18,14 @@
                                     "name": "Niwer's Engine - Access license",
                                     "slug": "niwer_engine",
                                     "price_id": "price_1U5BTKCs4coI0BXqOsHSj2Au",
-                                    "paymentLink": "https://buy.stripe.com/9B66oGcEh9mc5Xf9mmcfK07",
+                                    "paymentLink": "",
                                     "payment_type": "subscription"
                                 },
                                 {
                                     "name": "Niwer's Engine - Developer Access",
                                     "slug": "niwer_engine_dev_access",
                                     "price_id": "price_1U5BWjCs4coI0BXqkCiPGz0w",
-                                    "paymentLink": "https://buy.stripe.com/6oU28qfQt0PGclD1TUcfK06",
+                                    "paymentLink": "",
                                     "payment_type": "subscription"
                                 }
                             ]
