@@ -123,6 +123,15 @@ form {
     /* Prevents content from being cut off by the scrollbar */
     padding-right: 1rem;
     padding-left: 1rem;
+    
+    padding: 1rem 0.5rem;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        #000 1rem,
+        #000 calc(100% - 1rem),
+        transparent
+    );
 }
 form>p {
     color: var(--text-secondary);

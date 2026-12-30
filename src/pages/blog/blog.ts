@@ -10,7 +10,7 @@ function card(post: BlogPost, lang: string, langDict: LangDict): string {
     return `
         <article data-topics="${topicSlugs}">
             <header><h2>${escapeHtml(post.title)}</h2></header>
-            <main><p>${escapeHtml(post.summary || '')}</p></main>
+            <main class="text-content"><p>${escapeHtml(post.summary || '')}</p></main>
             ${topics.length ? `<div class="article-info">${topics.map(topic => `<span class="article-tags">${escapeHtml(topic.label)}</span>`).join('')}</div>` : ''}
             <footer>
                 ${readingTime(post.reading_time_minutes)}

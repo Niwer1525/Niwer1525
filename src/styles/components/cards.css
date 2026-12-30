@@ -115,9 +115,17 @@
     margin-bottom: 2rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    padding: 0.5rem 0 1.25rem;
+    padding: 0.75rem 1rem 1.25rem;
+    scroll-padding-inline: 1rem;
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 1rem,
+        #000 calc(100% - 1rem),
+        transparent
+    );
 }
 .articles-horizontal-scroll > article {
     flex: 0 0 clamp(240px, calc((100% - 4.5rem) / 4), 320px);
@@ -215,7 +223,6 @@ article footer {
     min-height: 60px;
     display: flex;
     align-items: center;
-    text-align: justify;
 }
 
 .gist-card header p {
