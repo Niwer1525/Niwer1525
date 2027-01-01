@@ -1,4 +1,4 @@
-*Dernière mise à jour : 1 janvier 2027*
+*Dernière mise à jour : %DATE%*
 
 ### 1. Responsable du traitement des données
 
