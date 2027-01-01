@@ -13,7 +13,7 @@ function clearPurchaseToken() {
 async function syncPurchaseSession(body) {
     if (!panelState.purchaseToken) return;
     body.set('token', panelState.purchaseToken);
-    await api('/stripe/purchase_session', {
+    await api('/stripe/sync_purchase_session', {
         method: 'POST',
         body: new URLSearchParams({ checkoutSessionId: panelState.purchaseToken })
     }).catch(() => {});

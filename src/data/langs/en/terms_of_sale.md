@@ -1,51 +1,54 @@
+*Last updated: %DATE%*
+
 ### 1. Company Information & Legal Notice
 
-The services, software, frameworks, APIs, and user management systems of this shop are operated under the domain name **niwer.dev** and its subdomains.
+* **Operator:** Erwin Redoté (Niwer), operator of the **niwer.dev** domain and its subdomains
+* **Enterprise / VAT Number:** BE 1039.107.847
+* **Email:** contact@niwer.dev
+* **Non-affiliation:** "Niwer's Engine" is an independent software framework. The terms "Minecraft", "Mojang", "Microsoft" and "Steam" are used purely descriptively, for interoperability purposes. Niwer's Engine is not affiliated with, endorsed, authorized, sponsored by or commercially linked to Mojang Studios, Microsoft Corporation or Valve Corporation.
 
-* **Operator:** Erwin Redoté (Niwer)
-* **Registered Office:** Located in Belgium (Registered with the Crossroads Bank for Enterprises / BCE). Full physical address is available upon immediate request via the contact form or consultable on the official public BCE registry.
-* **Enterprise / VAT Number:** BE 01039.107.847
-* **Contact Email:** contact@niwer.dev
-* **Third-Party Disclaimer:** "Niwer's Engine" is an independent software framework. The use of terms such as "Minecraft", "Mojang", "Microsoft", or "Steam" is purely descriptive for interoperability and technical compatibility purposes. Niwer's Engine is not affiliated with, endorsed by, authorized, sponsored by, or commercially linked to Mojang Studios, Microsoft Corporation, or Valve Corporation.
+### 2. Products, Licensing & Developer Access
 
-### 2. Scope of Products, Licensing & Developer Access
+* **One-off software and mods:** a single payment gives you the right to create licence keys from your account to activate the product. The software can be freely downloaded, but a key is required to use it.
+* **Software Framework (SaaS License):** a personal, temporary, non-exclusive and non-transferable right to run the compiled engine binaries on authorized servers, managed through your account.
+* **Developer Access (Source Code):** an option tied to an active SaaS License, giving private, revocable, non-exclusive access to the Niwer's Engine source code (dedicated GitHub repositories), solely to study, integrate, customize and debug the engine for your authorized projects.
 
-This shop offers standalone digital downloads, SaaS software framework subscriptions, and source code access licenses:
+### 3. Intellectual Property & Source Code
 
-* **Minecraft Mods & Standalone Assets:** Autonomous compiled digital products. Delivery is instantaneous and automated upon payment confirmation.
-* **Software Framework (SaaS License):** Grant of a personal, non-exclusive, non-transferable, temporary, and revocable license to run compiled framework binaries on authorized servers managed via `panel.niwer.dev`.
-* **Developer Access (Source Code License):** Optional supplementary subscription tied to an active SaaS License, granting private, non-exclusive, revocable access to the Niwer's Engine source code (via dedicated private GitHub repositories). This access is strictly limited to studying, customizing, integrating, extending, and debugging the engine for the Subscriber's own authorized server or game projects.
+* **No transfer of ownership:** Developer Access is neither a sale nor an assignment of rights. The source code, architecture, tools and documentation remain the property of Erwin Redoté.
+* **Redistribution & competition:** you may not sell, sublicense, publish, distribute or disclose any part of the source code, or use it to design a competing engine or framework.
+* **Bundled assets:** source access grants no right to extract, separately modify or redistribute non-code assets (`/resources/assets`, 3D models, textures, audio, sample Content Packs).
+* **Authorized Personnel:** you may give access to people working on your authorized projects. You are answerable for their compliance with these terms, jointly with them in case of breach or leak.
+* **Contributions:** you keep your rights in your independent modules. For core fixes and modifications you submit, you grant Erwin Redoté a worldwide, royalty-free, transferable and irrevocable licence, for the full term of the rights, to use, adapt, integrate, commercialize and distribute them. You accept, to the extent permitted by law, the adaptations required for the software to evolve.
+* **Attribution:** the notice "Powered by Niwer's Engine" (or the official logo) must remain visible in the project's menus, loading screens or credits. Videos, documentation and websites promoting it must state this and link to `niwer.dev`. You may not hide this notice or claim authorship of the engine.
 
-### 3. Intellectual Property & Strict Source Code Restrictions
+### 4. Pricing & Payments
 
-* **No Transfer of Ownership:** Subscribing to Developer Access **DOES NOT CONSTITUTE** a sale, transfer, or assignment of intellectual property rights. The source code, architecture, internal tools, and technical documentation remain the exclusive property of Erwin Redoté.
-* **Redistribution & Non-Compete Restrictions:** Subscribers are strictly prohibited from selling, sublicensing, distributing, publishing, leaking, or making publicly available any portion of the source code. The Subscriber shall not use the source code to design, commercialize, or distribute a competing engine or modding framework.
-* **Protection of Bundled Assets:** Access to source code grants no rights to extract, isolate, modify standalone, or redistribute non-code assets bundled with the engine (such as the `/resources/assets` directory, 3D models, textures, audio files, or sample Content Packs).
-* **Authorized Personnel & Joint Liability:** The Subscriber may grant source code access to Authorized Personnel (employees, contractors) solely for the development needs of authorized projects. The Subscriber stands guarantor for their team's strict compliance and remains **solely, personally, and jointly liable** for any breach, leak, or unauthorized disclosure caused by an invited collaborator.
-* **Core Contributions & Bug Fixes:** The Subscriber retains intellectual property over independent scripts and modules developed on top of the API. In consideration for Developer Access, for any bug fixes, optimizations, or core modifications submitted or integrated into the core engine, the Subscriber grants Erwin Redoté a worldwide, perpetual, royalty-free, transferable, and irrevocable license to use, adapt, commercialize, and redistribute such contributions within Niwer's Engine, with no moral rights enforceable against necessary software evolutions.
-* **Mandatory Attribution & Credit Clause ("Powered by Niwer's Engine"):** 
-  In consideration for the usage rights and Developer Access granted hereunder, the Subscriber explicitly agrees to visibly maintain software attribution and copyright credits:
-* **In-Game / Menus:** The notice "Powered by Niwer's Engine" (or the official provided logo) must remain prominently displayed within main menus, loading screens, or user-accessible credit sections of the project.
-* **Media & Promotional Content:** For any official promotional trailer, gameplay showcase video, public documentation, or website promoting the game or server utilizing the Software, the Subscriber agrees to explicitly state that the project is powered by Niwer's Engine and include a link to `niwer.dev`.
-* **Prohibition of False Attribution:** The Subscriber is strictly prohibited from removing, obscuring, or claiming false authorship/ownership over the underlying software framework and engine architecture.
+Prices are in euros and include applicable VAT. Subscriptions are billed monthly through **Stripe** until cancelled. We do not store your payment details. Any change to a subscription price is announced at least 30 days in advance; you may cancel before it applies. Payments are processed through Stripe Managed Payments: **Sold through Link, LLC** is the merchant of record for the transaction, and its [terms](https://link.com/terms) also apply. They notably allow you to request a refund from Link support.
 
-### 4. Pricing, Recurring Billing & Payments
+### 5. Right of Withdrawal (Consumers)
 
-All prices are displayed in Euros (€) and are inclusive of applicable VAT based on the purchaser's country of residence. SaaS and Developer Access subscriptions are billed automatically on a recurring monthly cycle via **Stripe** until canceled. Financial payment credentials are processed securely by Stripe and are never stored on our servers.
+You generally have 14 days from the conclusion of the contract to withdraw without giving a reason.
 
-### 5. Waiver of Withdrawal Right, Cancellation & Revocation
+* **Digital content (one-off purchase):** you lose this right once supply begins, namely when you create your first licence key, provided that you gave prior express consent, acknowledged losing the right and received confirmation on a durable medium.
+* **Services (SaaS subscription, Developer Access):** if you request immediate access and then withdraw within 14 days, only an amount proportionate to the service already provided remains due.
 
-In accordance with Article VI.53, 13° of the Belgian Code of Economic Law regarding digital content not supplied on a tangible medium:
+To withdraw, use the "Withdraw from contract here" function in your account or email **contact@niwer.dev**. Refunds are made no later than 14 days after we receive your decision.
 
-* **Express Waiver of Withdrawal Right:** By placing an order and requesting immediate delivery of downloads, SaaS activation, or access to private GitHub repositories, the customer **expressly waives their statutory 14-day right of withdrawal**. All digital sales are final and non-refundable.
-* **Customer Cancellation:** Subscriptions can be canceled at any time via the Stripe billing manager or user portal. Cancellation takes effect at the end of the active billing period, with no prorated refunds for unused days.
-* **Access Revocation:** Upon subscription termination or payment default, technical access to private code repositories and developer control panels will be automatically revoked. The Subscriber must cease using uncompiled source code and delete all local copies.
-* **Termination for Material Breach:** Any confidentiality breach, unauthorized source code leak, or intellectual property violation will result in immediate termination of all licenses and access without notice or refund, without prejudice to claims for monetary damages.
+### 6. Cancellation & Revocation
 
-### 6. Service Availability & Warranty Disclaimer
+* A subscription can be cancelled at any time through the Stripe portal or your account. Cancellation takes effect at the end of the paid period, without pro rata refund, except where the law or section 5 provides otherwise.
+* When a subscription ends or payment fails, access is revoked. You must stop using the source code and delete all copies.
+* In case of material breach (code leak, intellectual property infringement), access may be suspended immediately and the contract terminated, with the reason given, without prejudice to damages or to any refund required by law.
 
-The service is provided on an *"as is"* and *"as available"* basis. Erwin Redoté shall not be held liable for third-party service disruptions (GitHub, web hosting providers, Stripe), platform compatibility breaks caused by major upstream updates to Minecraft or Java, or indirect damages (loss of profits, data loss) resulting from custom modifications made by the customer.
+### 7. Guarantees & Liability
 
-### 7. Governing Law & Jurisdiction
+Consumers benefit from the **legal guarantee of conformity** for digital content and services: throughout a subscription and, for a one-off supply, for defects appearing within two years. In case of a defect, email **contact@niwer.dev** to have it brought into conformity or, where the law provides, to obtain a price reduction or end the contract.
 
-These Terms of Sale are exclusively governed by and construed in accordance with **Belgian law**. Any dispute that cannot be resolved amicably shall be submitted to the exclusive jurisdiction of the competent courts of the judicial district of **Liège, Belgium**.
+To the extent permitted by law, Erwin Redoté is not liable for third-party outages beyond his control, incompatibilities caused by major Minecraft or Java updates after supply, or damage caused by your own modifications. Nothing limits liability that cannot legally be limited.
+
+### 8. Complaints & Governing Law
+
+Please send any complaint to **contact@niwer.dev** first. If it is not resolved, consumers may contact the [Consumer Mediation Service](https://mediationconsommateur.be) free of charge.
+
+**Belgian law** applies, without depriving consumers of the mandatory protection of their country of residence. The courts of **Liège** have jurisdiction, except where the law gives jurisdiction to another court, in particular for the benefit of consumers.
