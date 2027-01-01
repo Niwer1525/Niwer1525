@@ -3,7 +3,7 @@ import { buyConfirmationModal } from '../components/modals/buy_confirmation_moda
 import { jumpBar } from '../components/nav.ts';
 import { sectionAlert } from '../components/section_alerts.ts';
 import { renderPackageCard } from '../components/store/packageCard.ts';
-import type { CategoryData, JumpLink, LangDict, StoreContext } from '../types.ts';
+import type { CategoryData, JumpLink, LangDict, StoreContext, TermsVersion } from '../types.ts';
 import { loadJson, translate } from '../utils.ts';
 
 function slugify(value: string | number): string {
@@ -100,6 +100,7 @@ async function fetchStripePrices(apiBaseUrl: string): Promise<StoreContext['stri
 
 export async function render(lang = 'en', langDict: LangDict = {}, { apiBaseUrl = '' }: { apiBaseUrl?: string } = {}): Promise<string> {
     const catalog = await loadJson('src/data/', 'store_catalog.json');
+    const termsVersion = await loadJson('', 'terms_version.json') as unknown as TermsVersion;
     const categories = Array.isArray(catalog.categories) ? catalog.categories as CategoryData[] : [];
     const stripePrices = await fetchStripePrices(apiBaseUrl);
     const context = {
@@ -137,7 +138,7 @@ export async function render(lang = 'en', langDict: LangDict = {}, { apiBaseUrl 
         )}
         </section>
         ${sectionsHtml || noPackageHtml}
-        ${buyConfirmationModal(langDict)}
+        ${buyConfirmationModal(langDict, termsVersion.terms_of_sale.version)}
     `;
 
     return defaultLayout({

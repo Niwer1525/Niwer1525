@@ -51,7 +51,7 @@ export async function renderPackageCard(pkg: PackageData, { lang, langDict, defa
     const buttonLabel = isSubscription ? translate(langDict, 'btn.subscribe_now') : translate(langDict, 'btn.buy_now');
 
     return `
-        <article class="store-package-card" data-package-id="${pkg.id}" data-price-id="${pkg.price_id}">
+        <article class="store-package-card">
             <header class="store-package-header">
                 <h2>${pkg.name || formatDefaultTitle(pkg.slug || 'Package')}</h2>
             </header>
@@ -61,7 +61,7 @@ export async function renderPackageCard(pkg: PackageData, { lang, langDict, defa
             </main>
             <footer>
                 <div class="store-price">${price}</div>
-                <button type="button" onclick="showPopup('buy-confirmation-popup')">${buttonLabel}</button>
+                <button type="button" data-buy-package data-price-id="${pkg.price_id || ''}" data-is-subscription="${isSubscription}">${buttonLabel}</button>
             </footer>
         </article>
     `;
