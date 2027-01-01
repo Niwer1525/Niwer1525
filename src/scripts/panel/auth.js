@@ -16,7 +16,9 @@ async function syncPurchaseSession(body) {
     await api('/stripe/sync_purchase_session', {
         method: 'POST',
         body: new URLSearchParams({ checkoutSessionId: panelState.purchaseToken })
-    }).catch(() => {});
+    }).catch(() => {
+        createNotification('Failed to link purchase session', 'error');
+    });
 }
 
 export async function restoreSession() {
@@ -98,13 +100,14 @@ async function handleLoginSuccessPayload(payload) {
 }
 
 async function logout() {
+    const { search } = window.location;
     await api('/accounts/logout', { method: 'POST' }).catch(() => {});
     clearSession();
     updateAuthenticatedVisibility();
     createNotification('Logged out');
     setTimeout(() => {
         const lang = document.querySelector('html')?.getAttribute('lang') || 'en';
-        window.location.href = lang === 'fr' ? '/fr/panel' : '/panel'; // Redirect to the appropriate panel depending on the language
+        window.location.href = (lang === 'fr' ? '/fr/panel' : '/panel') + search;
     }, 500);
 }
 window.logout = logout;

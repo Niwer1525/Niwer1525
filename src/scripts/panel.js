@@ -16,6 +16,13 @@ const defaultPanelState = {
 };
 
 const state = loadState(defaultPanelState);
+const urlToken = getTokenFromURL();
+if (urlToken) state.purchaseToken = urlToken;
+
+function getTokenFromURL() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('session_id') || params.get('token') || '';
+}
 
 /**
  * A Proxy object that wraps the panel state, allowing for automatic saving to localStorage whenever a property is set.
@@ -36,12 +43,6 @@ export function syncFromStorage(saved) {
     state.refreshToken = saved?.refreshToken ?? '';
     state.entitlements = saved?.entitlements ?? [];
     updateAuthenticatedVisibility();
-}
-
-function getTokenFromURL() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const token = urlParams.get('token');
-    return token || '';
 }
 
 /**
