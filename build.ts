@@ -1,10 +1,11 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { minify } from 'html-minifier-terser';
 import { bundle } from 'lightningcss';
 import { build as buildJs, transform as transformJs } from 'esbuild';
 import type { BuildOptions, TransformOptions } from 'esbuild';
-import type { BlogPost, LangDict } from './src/types.ts';
+import type { BlogPost, LangDict, TermsVersion } from './src/types.ts';
 
 /* Import page renderers */
 import { render as renderIndex } from './src/pages/index.ts';
@@ -27,6 +28,12 @@ const MINIFY_OPTIONS = {
     minifyCSS: true,
     minifyJS: true
 };
+
+const TERM_DOCUMENTS = {
+    terms_of_service: 'terms_of_service.md',
+    terms_of_sale: 'terms_of_sale.md',
+    privacy_policy: 'privacy_policy.md'
+} as const;
 
 const LOCAL_URL = 'http://localhost:17070';
 const PROD_URL = 'https://panel.niwer.dev';
@@ -114,6 +121,33 @@ async function getScriptEntries(rootDir: string): Promise<[string, string][]> {
             path.basename(entry.name, '.js'),
             path.join('src/scripts/entries', entry.name)
         ]);
+}
+
+async function updateTermsHashes(rootDir: string) {
+    const termsVersionPath = path.join(rootDir, 'terms_version.json');
+    const termsVersion = JSON.parse(await fs.readFile(termsVersionPath, 'utf8')) as TermsVersion;
+    let updated = false;
+
+    for (const termKey of Object.keys(TERM_DOCUMENTS) as (keyof typeof TERM_DOCUMENTS)[]) {
+        const fileName = TERM_DOCUMENTS[termKey];
+        const term = termsVersion[termKey];
+
+        for (const [lang, hashKey] of [['en', 'sha256_english'], ['fr', 'sha256_french']] as const) {
+            const content = await fs.readFile(
+                path.join(rootDir, 'src/data/langs', lang, fileName)
+            );
+            const hash = createHash('sha256').update(content).digest('hex');
+            if (term[hashKey] === hash) continue;
+
+            term[hashKey] = hash;
+            updated = true;
+        }
+    }
+
+    if (updated) {
+        await fs.writeFile(termsVersionPath, `${JSON.stringify(termsVersion, null, 4)}\n`, 'utf8');
+        console.log('✓ Updated terms_version.json SHA-256 hashes');
+    }
 }
 
 async function writeMinifiedHtml(file: string, html: string) {
@@ -211,6 +245,7 @@ async function build() {
     const distDir = path.join(rootDir, 'dist');
 
     console.log('Building website...');
+    await updateTermsHashes(rootDir);
 
     /* Reset dist directory & copy static assets & process/minify static assets */
     await fs.rm(distDir, { recursive: true, force: true });
