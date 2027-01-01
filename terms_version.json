@@ -1,0 +1,20 @@
+{
+    "terms_of_service": {
+        "version": "2027-01-01",
+        "effective": "2027-01-01",
+        "sha256_english": "1531b8163abf145eeca2676037e458968667ccc2ba4d8c30ae8c556ff4486201",
+        "sha256_french": "e95272df7e8880cc26607bf35936883507f8bfb2d940236098fce721b3c261d0"
+    },
+    "terms_of_sale": {
+        "version": "2027-01-01",
+        "effective": "2027-01-01",
+        "sha256_english": "aec3948450d95b578ad1ca5af223720acd4e64601237e698d6bfa338991387f4",
+        "sha256_french": "4a6462df9a95d1203276b4ee6841d8974e657dbcee76ff2e835c305e0e30f6d7"
+    },
+    "privacy_policy": {
+        "version": "2027-01-01",
+        "effective": "2027-01-01",
+        "sha256_english": "886bd0a324ae9edf4511812a84dd78a5e5f5a1184945fcd69532ad47d5c17834",
+        "sha256_french": "aa9a8c35a77cd0878ee394289212384293e39acc8f8e1d527deadacf2a800a84"
+    }
+}

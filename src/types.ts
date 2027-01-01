@@ -148,22 +148,22 @@ export interface TermsVersion {
     terms_of_service: {
         version: string;
         effective: string;
-        sha256: string; // SHA256 hash of the terms of service content for integrity verification
+        sha256_english: string; // SHA256 hash of the English translation of the terms of service content for integrity verification
+        sha256_french: string; // SHA256 hash of the French translation of the terms of service content for integrity verification
         url: string; // URL to the terms of service document
-        notify: boolean; // Whether users should be notified of updates (e.g., via email or in-app notification)
     };
     terms_of_sale: {
         version: string;
         effective: string;
-        sha256: string; // SHA256 hash of the terms of sale content for integrity verification
+        sha256_english: string; // SHA256 hash of the English translation of the terms of sale content for integrity verification
+        sha256_french: string; // SHA256 hash of the French translation of the terms of sale content for integrity verification
         url: string; // URL to the terms of sale document
-        notify: boolean; // Whether users should be notified of updates (e.g., via email or in-app notification)
     };
     privacy_policy: {
         version: string;
         effective: string;
-        sha256: string; // SHA256 hash of the privacy policy content for integrity verification
+        sha256_english: string; // SHA256 hash of the English translation of the privacy policy content for integrity verification
+        sha256_french: string; // SHA256 hash of the French translation of the privacy policy content for integrity verification
         url: string; // URL to the privacy policy document
-        notify: boolean; // Whether users should be notified of updates (e.g., via email or in-app notification)
     };
 }
