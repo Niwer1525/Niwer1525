@@ -77,7 +77,6 @@ export interface StoreContext {
     lang: string;
     langDict: LangDict;
     defaultCurrency: string;
-    catalogPaymentLink: string;
     stripePrices: StripePrices;
 }
 

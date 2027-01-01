@@ -1,9 +1,10 @@
 import { defaultLayout } from '../components/layout.ts';
-import { loadJson, translate } from '../utils.ts';
-import { renderPackageCard } from '../components/store/packageCard.ts';
+import { buyConfirmationModal } from '../components/modals/buy_confirmation_modal.ts';
 import { jumpBar } from '../components/nav.ts';
 import { sectionAlert } from '../components/section_alerts.ts';
-import type { CategoryData, LangDict, StoreContext, JumpLink, PackageData } from '../types.ts';
+import { renderPackageCard } from '../components/store/packageCard.ts';
+import type { CategoryData, JumpLink, LangDict, StoreContext } from '../types.ts';
+import { loadJson, translate } from '../utils.ts';
 
 function slugify(value: string | number): string {
     return String(value)
@@ -31,7 +32,7 @@ async function renderCategorySections(node: CategoryData, parentPath: string, co
     const displayName = node.name || node.id || node.slug || id;
 
     let html = '';
-    const validPackages = (node.packages || []).filter(p => Boolean(p.paymentLink || p.payment_link || context.catalogPaymentLink));
+    const validPackages = (node.packages || []).filter(p => Boolean(!p.isHidden)); // Filter out hidden packages
 
     // Render cards directly on this category or subcategory
     if (validPackages.length > 0) {
@@ -105,7 +106,6 @@ export async function render(lang = 'en', langDict: LangDict = {}, { apiBaseUrl 
         lang,
         langDict,
         defaultCurrency: typeof catalog.currency === 'string' ? catalog.currency : 'EUR',
-        catalogPaymentLink: typeof catalog.paymentLink === 'string' ? catalog.paymentLink : '',
         stripePrices
     };
 
@@ -137,6 +137,7 @@ export async function render(lang = 'en', langDict: LangDict = {}, { apiBaseUrl 
         )}
         </section>
         ${sectionsHtml || noPackageHtml}
+        ${buyConfirmationModal(langDict)}
     `;
 
     return defaultLayout({
