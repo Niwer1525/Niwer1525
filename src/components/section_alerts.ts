@@ -18,18 +18,17 @@ export function sectionAlert(iconClass: string, title: string, message: string, 
 }
 
 export function purchaseAlert(langDict: Record<string, string> = {}) {
-    const actionButon = `
-        <a href="/panel" class="button" onclick="showPopupAndSwitchTab('auth-popup', 'login')">
-            ${translate(langDict, 'purchase_alert.action')} <i class="fa-solid fa-arrow-right"></i>
-        </a>
-    `;
     return `
         <section id="purchase-alert" class="hidden">
             ${sectionAlert(
                 'fa-solid fa-basket-shopping',
                 translate(langDict, 'purchase_alert.title'),
                 translate(langDict, 'purchase_alert.description'),
-                actionButon
+                `
+                <button type="button" class="button" onclick="showPopupAndSwitchTab('auth-popup', 'login')">
+                    ${translate(langDict, 'purchase_alert.action')} <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                `
             )}
         </section>
     `;
