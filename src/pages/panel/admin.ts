@@ -10,24 +10,10 @@ import { translate } from '../../utils.ts';
 export async function render(lang: string, langDict: Record<string, string> = {}) {
     const content = `
         ${jumpBar(langDict, 'Admin Sections', translate(langDict, 'jumpbar.panel.admin.title'), [
-            { id: 'sql', label: translate(langDict, 'jumpbar.panel.sql') },
             { id: 'data-table', label: translate(langDict, 'jumpbar.panel.admin.data_table') },
             { id: 'blog-topics', label: translate(langDict, 'jumpbar.panel.admin.blog_topics') },
             { id: 'blog-posts', label: translate(langDict, 'jumpbar.panel.admin.blog_posts') }
         ])}
-        <section id="sql">
-            <h2>${translate(langDict, 'title.sql')}</h2>
-            <div class="section-actions">
-                <button onclick="executeAdminSql()">
-                    <i class="fa-solid fa-terminal"></i>
-                    ${translate(langDict, 'btn.run_query')}
-                </button>
-            </div>
-            <div class="flex-center">
-                <textarea class="badge-card large-card" id="adminSql" rows="4" maxlength="2000" placeholder="SELECT * FROM Account LIMIT 10"></textarea>
-                <textarea class="badge-card large-card" id="adminSqlResult" readonly placeholder="${translate(langDict, 'sql_placeholder_results')}"></textarea>
-            </div>
-        </section>
         <section id="data-table">
             <h2>${translate(langDict, 'title.tables')}</h2>
             <div class="section-actions">

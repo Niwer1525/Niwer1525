@@ -77,13 +77,11 @@
     "blog.link_copied": "Link copied",
     "blog.share_error": "Unable to share",
     "blog.love": "Love",
-    "title.sql": "Safe SQL",
     "title.products": "Products",
     "title.profile": "Profile",
 
     "_comment_jumpbar": "Jumpbar",
     "jumpbar.panel.admin.title": "Admin Sections",
-    "jumpbar.panel.sql": "Safe SQL",
     "jumpbar.panel.admin.data_table": "Data Table Viewer",
     "jumpbar.panel.admin.blog_posts": "Blog Posts",
     "jumpbar.panel.admin.blog_topics": "Blog Topics",
@@ -182,9 +180,6 @@
     "github_stats.total_issues": "Total Issues",
     "github_stats.total_prs": "Total PRs",
     "github_stats.total_stars": "Total Stars",
-
-    "_comment_servers": "Servers",
-    "servers.loading": "Loading servers...",
     
     "_comment_downloads": "Downloads",
     "downloads.loading": "Loading downloads...",
@@ -209,7 +204,6 @@
     "licenses.table_header.actions": "Actions",
 
     "_comment_sql": "SQL",
-    "sql_placeholder_results": "Results will be displayed here...",
     "sql.table.select_option": "Select a table",
 
     "_comment_blog": "Blog",

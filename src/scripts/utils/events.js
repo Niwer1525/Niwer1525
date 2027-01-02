@@ -3,7 +3,7 @@ import { panelState, syncFromStorage } from '../panel.js';
 import { addPostSource, createBlogPost, editBlogPost, loadAdminPanel, removePostSource, saveBlogTopic } from '../panel/admin.js';
 import { confirm2FASetup, disableTotp, exportAccountData, login, register, requestAccountDeletion, restoreSession, submit2FALogin, updateProfile } from '../panel/auth.js';
 import { createLicense, loadLicenses } from '../panel/licenses.js';
-import { loadDownloads, loadPublicServers } from '../panel/public.js';
+import { loadDownloads } from '../panel/public.js';
 import { loadProfileDetails } from '../panel/user_profile.js';
 import { STATE_STORAGE_KEY } from './storage.js';
 
@@ -54,17 +54,14 @@ document.addEventListener('submit', function(e) {
 onDomReady(async () => {    
     /* Handle specific loading action depending on the current path */
     const currentPath = getPagePath();
-    // console.debug(`Current path: ${currentPath}`);
 
-    /* If we're on the panel page or a sub page of it */
-    if(currentPath.startsWith('/panel')) {
+    /* If we're on the dashboard (including sub-pages) or the store (the store is the public landing page) */
+    if(currentPath.startsWith('/panel') || currentPath.startsWith('/store')) {
         await restoreSession(); // Validate and restore session tokens
         switch (currentPath) {
             case '/panel':
                 if (panelState.purchaseToken && !panelState.account)
                     document.getElementById('purchase-alert')?.classList.remove('hidden'); // Purchase token detected. The user is not logged in. Show the purchase alert
-                
-                await loadPublicServers();
                 break;
             case '/panel/downloads':
                 await loadDownloads();

@@ -60,7 +60,6 @@
     "title.github_stats": "Statistiques",
     "title.servers": "Serveurs",
     "title.licenses": "Gestion des licences",
-    "title.sql": "SQL sécurisé",
     "title.tables": "Tables de données",
     "title.blog_posts": "Articles de blog",
     "title.blog_topics": "Sujets du blog",
@@ -82,7 +81,6 @@
 
     "_comment_jumpbar": "Jumpbar",
     "jumpbar.panel.admin.title": "Sections d'administration",
-    "jumpbar.panel.sql": "SQL sécurisé",
     "jumpbar.panel.admin.data_table": "Visualiseur de tables de données",
     "jumpbar.panel.admin.blog_posts": "Articles de blog",
     "jumpbar.panel.admin.blog_topics": "Sujets du blog",
@@ -181,9 +179,6 @@
     "github_stats.total_prs": "Total des PRs",
     "github_stats.total_stars": "Total des Stars",
 
-    "_comment_servers": "Servers",
-    "servers.loading": "Chargement des serveurs...",
-
     "_comment_downloads": "Downloads",
     "downloads.loading": "Chargement des téléchargements...",
     "downloads.release": "Release",
@@ -207,9 +202,8 @@
     "licenses.table_header.actions": "Actions",
 
     "_comment_sql": "SQL",
-    "sql_placeholder_results": "Les résultats apparaîtront ici...",
     "sql.table.select_option": "Sélectionnez une table",
-
+    
     "_comment_blog": "Blog",
     "blog.table_header.slug": "Slug",
     "blog.table_header.lang": "Langue",
