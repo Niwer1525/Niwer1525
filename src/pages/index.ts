@@ -21,12 +21,6 @@ async function fetchStatistics(apiBaseUrl: string): Promise<StatisticsData> {
 export async function render(lang: string, langDict: LangDict, { apiBaseUrl = '' }: RenderContext = {}): Promise<string> {
 	const STATISTICS = await fetchStatistics(apiBaseUrl);
 
-	    //     { url: `${hashPrefix}#presentation`, labelKey: 'btn.about' },
-        // { url: `${hashPrefix}#skills`, labelKey: 'btn.skills' },
-        // { url: `${hashPrefix}#stats`, labelKey: 'btn.github_stats' },
-        // { url: `${hashPrefix}#projects`, labelKey: 'btn.projects' },
-        // { url: `${hashPrefix}#gists`, labelKey: 'btn.gists' },
-
 	const content = `
 		${jumpBar(langDict, 'Jump to Section', translate(langDict, 'btn.home'), [
 			{ label: translate(langDict, 'btn.about'), id: '' },
