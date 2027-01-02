@@ -1,7 +1,6 @@
-import type { LangDict } from '../types.ts';
 import { panelLayout } from '../components/layout.ts';
-import { servers } from '../components/panel/servers.ts';
 import { purchaseAlert } from '../components/section_alerts.ts';
+import type { LangDict } from '../types.ts';
 
 export async function render(lang: string, langDict: LangDict): Promise<string> {
 	return panelLayout({
@@ -13,7 +12,6 @@ export async function render(lang: string, langDict: LangDict): Promise<string> 
 		canonical: 'https://niwer.dev/panel.html',
 		content: `
 			${purchaseAlert(langDict)}
-			${servers(langDict)}
 		`
 	});
 }

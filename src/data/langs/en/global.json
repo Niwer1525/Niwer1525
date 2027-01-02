@@ -182,9 +182,6 @@
     "github_stats.total_issues": "Total Issues",
     "github_stats.total_prs": "Total PRs",
     "github_stats.total_stars": "Total Stars",
-
-    "_comment_servers": "Servers",
-    "servers.loading": "Loading servers...",
     
     "_comment_downloads": "Downloads",
     "downloads.loading": "Loading downloads...",

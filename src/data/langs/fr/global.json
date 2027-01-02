@@ -181,9 +181,6 @@
     "github_stats.total_prs": "Total des PRs",
     "github_stats.total_stars": "Total des Stars",
 
-    "_comment_servers": "Servers",
-    "servers.loading": "Chargement des serveurs...",
-
     "_comment_downloads": "Downloads",
     "downloads.loading": "Chargement des téléchargements...",
     "downloads.release": "Release",
