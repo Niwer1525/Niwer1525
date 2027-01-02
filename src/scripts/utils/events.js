@@ -3,7 +3,7 @@ import { panelState, syncFromStorage } from '../panel.js';
 import { addPostSource, createBlogPost, editBlogPost, loadAdminPanel, removePostSource, saveBlogTopic } from '../panel/admin.js';
 import { confirm2FASetup, disableTotp, exportAccountData, login, register, requestAccountDeletion, restoreSession, submit2FALogin, updateProfile } from '../panel/auth.js';
 import { createLicense, loadLicenses } from '../panel/licenses.js';
-import { loadDownloads } from '../panel/public.js';
+import { loadDownloads } from '../panel/downloads.js';
 import { loadProfileDetails } from '../panel/user_profile.js';
 import { STATE_STORAGE_KEY } from './storage.js';
 

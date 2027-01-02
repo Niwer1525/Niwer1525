@@ -1,5 +1,5 @@
-import { translate } from '../utils.ts';
 import type { LangDict, SeasonalData } from '../types.ts';
+import { translate } from '../utils.ts';
 
 export function footer(lang = 'en', langDict: LangDict = {}, seasonal: SeasonalData = { background: '', glow: '', emoji: '' }) {
   const legalUrl = lang === 'en' ? '/legal.html' : `/${lang}/legal.html`;
@@ -50,10 +50,3 @@ export function footer(lang = 'en', langDict: LangDict = {}, seasonal: SeasonalD
     </div>
   `;
 }
-
-/* 
-This may be added to the footer inside the panel page?
-    <p>
-    Powered by <a href="https://git.niwer.dev/Photon" target="_blank" rel="noopener noreferrer">Photon</a>, the open-source backend behind Niwer's products. Inspect our code and verify its security anytime.
-    </p>
-*/
