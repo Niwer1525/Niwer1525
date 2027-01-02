@@ -14,6 +14,13 @@ export function editProfileModal(langDict: LangDict) {
 			<input type="email" name="email" id="editEmail" required placeholder="user@example.com">
 		</label>
 		<label>
+			<i class="fa-solid fa-language"></i>
+			<select name="lang" id="editLang" required>
+				<option value="en">English</option>
+				<option value="fr">Français</option>
+			</select>
+		</label>
+		<label>
 			<i class="fa-solid fa-lock"></i>
 			<input type="password" name="newPassword" id="editNewPassword" minlength="8" placeholder="••••••••">
 			<span class="text-secondary">${translate(langDict, 'form.edit_profile.description.new_password')}</span>
