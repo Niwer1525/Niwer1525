@@ -114,16 +114,7 @@ window.logout = logout;
 
 export function updateProfile(e) {
     return handleFormSubmit(e, async (form, fromData) => {
-        const payload = {
-            uuid: panelState.account?.uuid,
-            currentPassword: fromData.get('currentPassword'),
-            username: fromData.get('username'),
-            email: fromData.get('email'),
-            ...(fromData.get('newPassword') && { newPassword: fromData.get('newPassword'), confirmPassword: fromData.get('newPassword') }),
-            ...(fromData.get('code') && { code: fromData.get('code').trim() })
-        };
-
-        const acc = await api('/accounts/update_profile', { method: 'POST', body: JSON.stringify(payload) });
+        const acc = await api('/accounts/update_profile', { method: 'POST', body: fromData });
         setSession(acc, panelState.userToken, panelState.refreshToken);
         form.reset();
         updateAuthenticatedVisibility();
