@@ -15,7 +15,7 @@ export function editProfileModal(langDict: LangDict) {
 		</label>
 		<label>
 			<i class="fa-solid fa-language"></i>
-			<select name="lang" id="editLang" required>
+			<select name="lang" id="editLang">
 				<option value="en">English</option>
 				<option value="fr">Français</option>
 			</select>
