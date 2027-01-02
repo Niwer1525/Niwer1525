@@ -1,5 +1,5 @@
 import { CONFIRMATION_PHRASE, getPagePath, onDomReady } from '../main.js';
-import { panelState, updateAuthenticatedVisibility } from '../panel.js';
+import { panelState, syncFromStorage } from '../panel.js';
 import { addPostSource, createBlogPost, editBlogPost, loadAdminPanel, removePostSource, saveBlogTopic } from '../panel/admin.js';
 import { confirm2FASetup, disableTotp, exportAccountData, login, register, requestAccountDeletion, restoreSession, submit2FALogin, updateProfile } from '../panel/auth.js';
 import { createLicense, loadLicenses } from '../panel/licenses.js';
@@ -9,15 +9,10 @@ import { STATE_STORAGE_KEY } from './storage.js';
 
 /* Handle storage events */
 window.addEventListener('storage', (event) => {
-    if (event.key === STATE_STORAGE_KEY && event.newValue) {
-        try {
-            const updated = JSON.parse(event.newValue);
-            Object.assign(panelState, updated);
-            updateAuthenticatedVisibility();
-        } catch {
-            // ignore malformed storage payloads
-        }
-    }
+    if (event.key !== STATE_STORAGE_KEY) return;
+    try {
+        syncFromStorage(event.newValue ? JSON.parse(event.newValue) : null);
+    } catch {}
 });
 
 /* Prevent CTRL+S (Saving) & CTRL+P (Printing) */
@@ -59,7 +54,7 @@ document.addEventListener('submit', function(e) {
 onDomReady(async () => {    
     /* Handle specific loading action depending on the current path */
     const currentPath = getPagePath();
-    console.debug(`Current path: ${currentPath}`);
+    // console.debug(`Current path: ${currentPath}`);
 
     /* If we're on the panel page or a sub page of it */
     if(currentPath.startsWith('/panel')) {

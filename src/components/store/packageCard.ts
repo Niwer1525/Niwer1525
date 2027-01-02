@@ -2,13 +2,11 @@ import { formatDefaultTitle, loadMd, translate } from '../../utils.ts';
 import { formatCurrency } from './catalogHelper.ts';
 import type { PackageData, StoreContext } from '../../types.ts';
 
-export async function renderPackageCard(pkg: PackageData, { lang, langDict, defaultCurrency, catalogPaymentLink, stripePrices }: StoreContext): Promise<string> {
-    const paymentLink = pkg.paymentLink || pkg.payment_link || catalogPaymentLink || '';
-    if (!paymentLink) return '';
+export async function renderPackageCard(pkg: PackageData, { lang, langDict, defaultCurrency, stripePrices }: StoreContext): Promise<string> {
+    if (pkg.isHidden) return ''; // Skip rendering if the package is hidden
 
     const packageSlug = String(pkg.slug).replace(/-/g, '_');
-    const productKey = Object.keys(stripePrices?.byProduct || {})
-        .find(key => packageSlug === key || packageSlug.startsWith(`${key}_`));
+    const productKey = Object.keys(stripePrices?.byProduct || {}).find(key => packageSlug === key || packageSlug.startsWith(`${key}_`));
     const productPrices = productKey ? (stripePrices?.byProduct?.[productKey] || []) : [];
     const stripePrice = (pkg.price_id ? stripePrices?.byId?.[pkg.price_id] : undefined)
         || productPrices.find(price => price.isDefault && !/developer/i.test(pkg.name || ''))
@@ -17,13 +15,10 @@ export async function renderPackageCard(pkg: PackageData, { lang, langDict, defa
         stripePrice?.amount ?? pkg.displayed_price ?? pkg.price ?? 0,
         stripePrice?.currency || pkg.currency || defaultCurrency
     );
-    const descriptionHtml = await loadMd(`src/data/store/${pkg.slug}/`, `store_description_${lang}.md`)
-        .catch(() => `<p>${translate(langDict, 'description.unavailable')}</p>`);
+    const descriptionHtml = await loadMd(`src/data/store/${pkg.slug}/`, `store_description_${lang}.md`).catch(() => `<p>${translate(langDict, 'description.unavailable')}</p>`);
 
-    const images = Array.isArray(pkg.images) && pkg.images.length > 0 
-        ? pkg.images 
-        : (pkg.image ? [pkg.image] : []);
-    
+    /* Render the image carousel */
+    const images = Array.isArray(pkg.images) && pkg.images.length > 0 ? pkg.images : (pkg.image ? [pkg.image] : []);
     const carouselHtml = images.length > 0 ? `
         <div class="image-carousel">
             <div class="carousel-track">
@@ -51,11 +46,12 @@ export async function renderPackageCard(pkg: PackageData, { lang, langDict, defa
         </div>
     ` : '';
 
+    /* Render the package's payment button */
     const isSubscription = pkg.payment_type === 'subscription';
     const buttonLabel = isSubscription ? translate(langDict, 'btn.subscribe_now') : translate(langDict, 'btn.buy_now');
 
     return `
-        <article class="store-package-card" data-package-id="${pkg.id}" ${pkg.price_id ? `data-price-id="${pkg.price_id}"` : ''}>
+        <article class="store-package-card">
             <header class="store-package-header">
                 <h2>${pkg.name || formatDefaultTitle(pkg.slug || 'Package')}</h2>
             </header>
@@ -65,7 +61,7 @@ export async function renderPackageCard(pkg: PackageData, { lang, langDict, defa
             </main>
             <footer>
                 <div class="store-price">${price}</div>
-                <a class="button" href="${paymentLink}" rel="noopener noreferrer" target="_blank">${buttonLabel}</a>
+                <button type="button" data-buy-package data-price-id="${pkg.price_id || ''}" data-is-subscription="${isSubscription}">${buttonLabel}</button>
             </footer>
         </article>
     `;

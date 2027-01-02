@@ -48,7 +48,7 @@ async function loadArticles(lang: string, langDict: Record<string, string> = {})
                     <h2>${projectTitle}</h2>
                     ${appendImageOrVideo(project)}
                 </header>
-                <main>
+                <main class="text-content">
                     <p>${projectDescription}</p>
                 </main>
                 <div class="article-info">

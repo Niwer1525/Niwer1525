@@ -1,4 +1,7 @@
-import { onDomReady } from "../main";
+import { handleFormSubmit } from '../main.js';
+import { onDomReady } from '../main.js';
+import { apiRequest } from './api.js';
+import { showPopup } from './modals.js';
 
 function initCarousels() {
     document.addEventListener('click', event => {
@@ -29,12 +32,40 @@ function initCarousels() {
 }
 
 document.addEventListener('click', event => {
+    const button = event.target instanceof Element ? event.target.closest('[data-buy-package]') : null;
+    if (button) {
+        const form = document.getElementById('buy-confirmation-popup-form');
+        if (!(form instanceof HTMLFormElement)) throw new Error('Purchase confirmation form is unavailable');
+
+        form.reset();
+        form.elements.namedItem('price_id').value = button.dataset.priceId || '';
+        const isSubscription = button.dataset.isSubscription === 'true';
+        const retractationLabel = form.querySelector('#subscription-retractation-right');
+        const immediateAccess = form.elements.namedItem('immediate_access');
+        retractationLabel.classList.toggle('hidden', !isSubscription);
+        immediateAccess.required = isSubscription;
+        showPopup('buy-confirmation-popup');
+        return;
+    }
+
     const seasonal = event.target.closest('.seasonal-clickable');
     if (seasonal) seasonal.classList.toggle('is-lit');
 });
 
 document.addEventListener('submit', function(e) {
-    if (e.target && e.target.id === 'contact-popup-form') {
+    if (e.target?.id === 'buy-confirmation-popup-form') {
+        handleFormSubmit(e, async (form, formData) => {
+            const response = await apiRequest('/stripe/create_purchase_session', {
+                method: 'POST',
+                body: new URLSearchParams(formData)
+            });
+            if (typeof response?.url !== 'string' || !response.url) {
+                throw new Error('Stripe checkout response did not include a URL');
+            }
+
+            window.location.assign(response.url);
+        });
+    } else if (e.target && e.target.id === 'contact-popup-form') {
         handleFormSubmit(e, async (form, formData) => {
             const object = Object.fromEntries(formData);
             const json = JSON.stringify(object);

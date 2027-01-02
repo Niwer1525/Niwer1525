@@ -123,6 +123,15 @@ form {
     /* Prevents content from being cut off by the scrollbar */
     padding-right: 1rem;
     padding-left: 1rem;
+    
+    padding: 1rem 0.5rem;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        #000 1rem,
+        #000 calc(100% - 1rem),
+        transparent
+    );
 }
 form>p {
     color: var(--text-secondary);
@@ -181,6 +190,45 @@ input, textarea, select {
     font-size: 1rem;
     outline: none;
 }
+
+/* Create a custom checkbox styling */
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    background: var(--surface-glass-hover);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+input[type="checkbox"]:hover {
+    border-color: var(--accent-color);
+}
+input[type="checkbox"]:checked { background: var(--accent-color); }
+input[type="checkbox"]:checked::after {
+    content: "";
+    width: 0.65rem;
+    height: 0.4rem;
+    border-left: 2px solid var(--menu-bg);
+    border-bottom: 2px solid var(--menu-bg);
+    transform: rotate(-45deg) translateY(-0.05rem);
+}
+input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+input[type="checkbox"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 select {
     cursor: pointer;
 }

@@ -11,6 +11,7 @@ function repositoryTemplate(langDict: LangDict) {
                     <table>
                         <thead>
                             <tr>
+                                <th>${translate(langDict, "downloads.release_date")}</th>
                                 <th>${translate(langDict, "downloads.release")}</th>
                                 <th>${translate(langDict, "downloads.prerelease")}</th>
                                 <th>${translate(langDict, "downloads.asset")}</th>
@@ -30,6 +31,7 @@ function assetRowTemplate(langDict: LangDict) {
     return `
         <template id="tmpl-download-row">
             <tr>
+                <td class="row-release-date"></td>
                 <td class="row-release"></td>
                 <td class="row-prerelease"></td>
                 <td class="row-asset">

@@ -39,7 +39,7 @@ function renderGist(lang: string, gist: GistData): string {
 
     return `
         <article class="gist-card">
-            <main><p class="text-bold">${escapeHtml(description)}</p></main>
+            <main class="text-content"><p class="text-bold">${escapeHtml(description)}</p></main>
             ${progressBar}
             ${legend}
             <div class="article-info">

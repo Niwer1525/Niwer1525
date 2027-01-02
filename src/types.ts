@@ -77,7 +77,6 @@ export interface StoreContext {
     lang: string;
     langDict: LangDict;
     defaultCurrency: string;
-    catalogPaymentLink: string;
     stripePrices: StripePrices;
 }
 
@@ -143,4 +142,28 @@ export interface BlogPost {
 export enum Languages {
     EN = 'en',
     FR = 'fr'
+}
+
+export interface TermsVersion {
+    terms_of_service: {
+        version: string;
+        effective: string;
+        sha256_english: string; // SHA256 hash of the English translation of the terms of service content for integrity verification
+        sha256_french: string; // SHA256 hash of the French translation of the terms of service content for integrity verification
+        url: string; // URL to the terms of service document
+    };
+    terms_of_sale: {
+        version: string;
+        effective: string;
+        sha256_english: string; // SHA256 hash of the English translation of the terms of sale content for integrity verification
+        sha256_french: string; // SHA256 hash of the French translation of the terms of sale content for integrity verification
+        url: string; // URL to the terms of sale document
+    };
+    privacy_policy: {
+        version: string;
+        effective: string;
+        sha256_english: string; // SHA256 hash of the English translation of the privacy policy content for integrity verification
+        sha256_french: string; // SHA256 hash of the French translation of the privacy policy content for integrity verification
+        url: string; // URL to the privacy policy document
+    };
 }
