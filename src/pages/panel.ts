@@ -1,9 +1,9 @@
-import { panelLayout } from '../components/layout.ts';
+import { dashboardLayout } from '../components/layout.ts';
 import { purchaseAlert } from '../components/section_alerts.ts';
 import type { LangDict } from '../types.ts';
 
 export async function render(lang: string, langDict: LangDict): Promise<string> {
-	return panelLayout({
+	return dashboardLayout({
 		page: 'panel',
 		lang,
     	langDict,

@@ -1,5 +1,5 @@
 import type { LangDict } from '../../types.ts';
-import { panelLayout } from '../../components/layout.ts';
+import { dashboardLayout } from '../../components/layout.ts';
 import { translate } from '../../utils.ts';
 
 function repositoryTemplate(langDict: LangDict) {
@@ -68,7 +68,7 @@ export async function render(lang: string, langDict: LangDict) {
         ${assetRowTemplate(langDict)}
     `;
 
-    return panelLayout({
+    return dashboardLayout({
         page: 'downloads',
         lang,
         langDict,

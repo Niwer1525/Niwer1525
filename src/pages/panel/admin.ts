@@ -1,4 +1,4 @@
-import { panelLayout } from '../../components/layout.ts';
+import { dashboardLayout } from '../../components/layout.ts';
 import { createPostModal } from '../../components/modals/create_post_modal.ts';
 import { deletePostModal } from '../../components/modals/delete_post_modal.ts';
 import { deletePostTopicModal } from '../../components/modals/delete_post_topic_modal.ts';
@@ -90,7 +90,7 @@ export async function render(lang: string, langDict: Record<string, string> = {}
         ${savePostTopicModal(langDict)}
     `;
 
-    return panelLayout({
+    return dashboardLayout({
         page: 'admin',
         lang,
         langDict,

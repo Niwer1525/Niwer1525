@@ -1,5 +1,5 @@
 import type { LangDict } from '../../types.ts';
-import { panelLayout } from '../../components/layout.ts';
+import { dashboardLayout } from '../../components/layout.ts';
 import { createLicenseModal } from '../../components/modals/create_license_modal.ts';
 import { translate } from '../../utils.ts';
 import { revokeLicenseModal } from '../../components/modals/revoke_license_modal.ts';
@@ -73,7 +73,7 @@ export async function render(lang: string, langDict: LangDict) {
         ${revokeLicenseModal(langDict)}
     `;
 
-    return panelLayout({
+    return dashboardLayout({
         page: 'licenses',
         lang,
         langDict,

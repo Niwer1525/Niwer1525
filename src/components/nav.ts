@@ -80,7 +80,6 @@ export function defaultNavigation(page: string, lang = 'en', langDict: LangDict 
 export function panelNavigation(page: string, lang = 'en', langDict: LangDict = {}) {
     return navigation(page, lang, langDict, [
         { url: getHrefForPage('index', lang), labelKey: 'btn.home' },
-        { url: getHrefForPage('panel', lang), labelKey: 'btn.overview' },
         { url: getHrefForPage('downloads', lang), labelKey: 'btn.download' },
         { url: getHrefForPage('licenses', lang), labelKey: 'btn.licenses', accessType: 'buyer' },
         { url: getHrefForPage('admin', lang), labelKey: 'btn.admin', accessType: 'admin' },

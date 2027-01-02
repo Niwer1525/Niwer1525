@@ -1,5 +1,5 @@
 import type { LangDict } from '../../types.ts';
-import { panelLayout } from '../../components/layout.ts';
+import { dashboardLayout } from '../../components/layout.ts';
 import { deleteAccountModal } from '../../components/modals/delete_account_modal.ts';
 import { exportDataModal } from '../../components/modals/export_data_modal.ts';
 import { editProfileModal } from '../../components/modals/edit_profile_modal.ts';
@@ -93,7 +93,7 @@ export async function render(lang: string, langDict: LangDict) {
         ${recoveryCodesModal(langDict)}
     `;
 
-    return panelLayout({
+    return dashboardLayout({
         page: 'profile',
         lang,
         langDict,
