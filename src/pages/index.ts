@@ -5,6 +5,7 @@ import { stats } from '../components/index/stats.ts';
 import { defaultLayout } from '../components/layout.ts';
 import { translate } from '../utils.ts';
 import type { LangDict, RenderContext, StatisticsData } from '../types.ts';
+import { jumpBar } from '../components/nav.ts';
 
 async function fetchStatistics(apiBaseUrl: string): Promise<StatisticsData> {
     try {
@@ -20,7 +21,21 @@ async function fetchStatistics(apiBaseUrl: string): Promise<StatisticsData> {
 export async function render(lang: string, langDict: LangDict, { apiBaseUrl = '' }: RenderContext = {}): Promise<string> {
 	const STATISTICS = await fetchStatistics(apiBaseUrl);
 
+	    //     { url: `${hashPrefix}#presentation`, labelKey: 'btn.about' },
+        // { url: `${hashPrefix}#skills`, labelKey: 'btn.skills' },
+        // { url: `${hashPrefix}#stats`, labelKey: 'btn.github_stats' },
+        // { url: `${hashPrefix}#projects`, labelKey: 'btn.projects' },
+        // { url: `${hashPrefix}#gists`, labelKey: 'btn.gists' },
+
 	const content = `
+		${jumpBar(langDict, 'Jump to Section', translate(langDict, 'btn.home'), [
+			{ label: translate(langDict, 'btn.about'), id: '' },
+			{ label: translate(langDict, 'btn.skills'), id: 'skills' },
+			{ label: translate(langDict, 'btn.github_stats'), id: 'stats' },
+			{ label: translate(langDict, 'btn.projects'), id: 'projects' },
+			{ label: translate(langDict, 'btn.gists'), id: 'gists' }
+		])}
+
 		<section id="presentation">
 			<div>
 				<h1>REDOTÉ Erwin</h1>
